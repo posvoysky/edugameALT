@@ -1,0 +1,4420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="" id="cqMetaDescription">
+  <title></title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --bg: #1a1a0e;
+      --bg2: #252510;
+      --amber: #ffb000;
+      --green: #39ff14;
+      --dim: #888866;
+      --border: #44441a;
+      --danger: #ff4444;
+      --white: #f0ead6;
+    }
+
+    /* ===== GLOBAL RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ===== BASE STYLES ===== */
+    body {
+      font-family: 'VT323', monospace;
+      background: var(--bg);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fallback fonts if Google Fonts fail */
+    body {
+      font-family: 'VT323', 'Courier New', monospace;
+    }
+
+    h1, h2, h3, button, .pixel-font {
+      font-family: 'Press Start 2P', 'Courier New', monospace;
+    }
+
+    /* ===== CRT SCANLINE EFFECT ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ===== APP CONTAINER ===== */
+    #app {
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1 {
+      font-size: clamp(24px, 6vw, 48px);
+      color: var(--amber);
+      text-shadow: 0 0 12px rgba(255, 176, 0, 0.8);
+      text-align: center;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    h2 {
+      font-size: clamp(16px, 4vw, 24px);
+      color: var(--amber);
+      text-shadow: 0 0 8px rgba(255, 176, 0, 0.6);
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    h3 {
+      font-size: clamp(12px, 3vw, 16px);
+      color: var(--green);
+      text-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    p, .body-text {
+      font-size: clamp(18px, 4vw, 24px);
+      line-height: 1.4;
+      color: var(--white);
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      font-family: 'Press Start 2P', monospace;
+      background: transparent;
+      color: var(--amber);
+      border: none;
+      box-shadow:
+        inset -3px -3px 0 rgba(136, 96, 0, 0.5),
+        inset 3px 3px 0 rgba(255, 221, 136, 0.5);
+      padding: 12px 24px;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-size: clamp(10px, 2.5vw, 14px);
+      transition: all 0.1s;
+      line-height: 1.6;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(255, 176, 0, 0.13);
+    }
+
+    .btn:active:not(:disabled) {
+      box-shadow:
+        inset 3px 3px 0 rgba(136, 96, 0, 0.5),
+        inset -3px -3px 0 rgba(255, 221, 136, 0.5);
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .btn-green {
+      color: var(--green);
+      box-shadow:
+        inset -3px -3px 0 rgba(0, 136, 0, 0.5),
+        inset 3px 3px 0 rgba(136, 255, 136, 0.5);
+    }
+
+    .btn-green:hover:not(:disabled) {
+      background: rgba(57, 255, 20, 0.13);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      box-shadow:
+        inset -3px -3px 0 rgba(136, 0, 0, 0.5),
+        inset 3px 3px 0 rgba(255, 136, 136, 0.5);
+    }
+
+    .btn-large {
+      padding: 16px 32px;
+      font-size: clamp(12px, 3vw, 16px);
+      min-height: 56px;
+    }
+
+    /* ===== INPUT FIELDS ===== */
+    input[type="text"],
+    input[type="number"] {
+      font-family: 'VT323', monospace;
+      background: var(--bg2);
+      color: var(--amber);
+      border: 2px solid var(--border);
+      padding: 12px 16px;
+      font-size: clamp(18px, 4vw, 28px);
+      text-transform: uppercase;
+      outline: none;
+      min-height: 44px;
+      caret-color: var(--amber);
+    }
+
+    input:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 8px rgba(255, 176, 0, 0.4);
+    }
+
+    /* Blinking cursor effect */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .blink {
+      animation: blink 1s infinite;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal {
+      background: var(--bg2);
+      border: 3px solid var(--amber);
+      padding: 30px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow:
+        0 0 20px rgba(255, 176, 0, 0.3),
+        inset 0 0 20px rgba(255, 176, 0, 0.1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h2 {
+      margin-bottom: 20px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* ===== TOAST NOTIFICATION ===== */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg2);
+      color: var(--amber);
+      padding: 15px 30px;
+      border: 2px solid var(--amber);
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(10px, 2.5vw, 12px);
+      z-index: 2000;
+      box-shadow: 0 0 15px rgba(255, 176, 0, 0.5);
+      animation: toast-slide 0.3s ease-out;
+      line-height: 1.6;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    @keyframes toast-slide {
+      from {
+        bottom: -50px;
+        opacity: 0;
+      }
+      to {
+        bottom: 30px;
+        opacity: 1;
+      }
+    }
+
+    /* ===== TIMER BAR ===== */
+    .timer-bar-container {
+      width: 100%;
+      height: 30px;
+      background: var(--bg2);
+      border: 2px solid var(--border);
+      margin: 15px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timer-bar {
+      height: 100%;
+      background: var(--amber);
+      transition: width 0.1s linear, background 0.3s;
+      box-shadow: 0 0 10px rgba(255, 176, 0, 0.6);
+    }
+
+    .timer-bar.critical {
+      background: var(--danger);
+      box-shadow: 0 0 10px rgba(255, 68, 68, 0.6);
+    }
+
+    .timer-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      color: var(--white);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+      pointer-events: none;
+    }
+
+    /* ===== GAME CARDS ===== */
+    .cards-container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 30px 0;
+    }
+
+    .game-card {
+      background: var(--bg2);
+      border: 3px solid var(--border);
+      padding: 25px;
+      flex: 1;
+      min-width: 250px;
+      max-width: 350px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .game-card:hover {
+      border-color: var(--amber);
+      box-shadow: 0 0 20px rgba(255, 176, 0, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .game-card h3 {
+      margin-bottom: 15px;
+    }
+
+    .game-card p {
+      font-size: clamp(14px, 3vw, 18px);
+      color: var(--dim);
+      line-height: 1.5;
+    }
+
+    /* ===== TOP BAR ===== */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .player-name {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(10px, 2.5vw, 14px);
+      color: var(--green);
+      text-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      font-family: 'Press Start 2P', monospace;
+      background: transparent;
+      color: var(--dim);
+      border: 2px solid var(--border);
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 10px;
+      min-width: 44px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lang-btn.active {
+      color: var(--amber);
+      border-color: var(--amber);
+      box-shadow: 0 0 8px rgba(255, 176, 0, 0.4);
+    }
+
+    .lang-btn:hover:not(.active) {
+      border-color: var(--amber);
+    }
+
+    /* ===== LEADERBOARD TABLE ===== */
+    .leaderboard-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: clamp(12px, 3vw, 18px);
+    }
+
+    th {
+      font-family: 'Press Start 2P', monospace;
+      color: var(--amber);
+      font-size: clamp(10px, 2.5vw, 12px);
+      line-height: 1.6;
+    }
+
+    tr:hover {
+      background: rgba(255, 176, 0, 0.05);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--dim);
+      font-size: clamp(14px, 3vw, 18px);
+    }
+
+    /* ===== CROSSWORD GRID ===== */
+    .crossword-container {
+      display: inline-block;
+      margin: 20px auto;
+      padding: 10px;
+      background: var(--bg2);
+      border: 2px solid var(--border);
+    }
+
+    .crossword-grid {
+      display: grid;
+      gap: 2px;
+      background: var(--border);
+    }
+
+    .crossword-cell {
+      width: 35px;
+      height: 35px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 16px;
+      cursor: pointer;
+      position: relative;
+      color: var(--white);
+    }
+
+    .crossword-cell.black {
+      background: #000;
+      cursor: default;
+    }
+
+    .crossword-cell.active {
+      background: rgba(255, 176, 0, 0.2);
+      border-color: var(--amber);
+    }
+
+    .crossword-cell.correct {
+      background: rgba(57, 255, 20, 0.2);
+      color: var(--green);
+    }
+
+    .crossword-cell.wrong {
+      background: rgba(255, 68, 68, 0.2);
+      color: var(--danger);
+    }
+
+    .crossword-cell .number {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      font-size: 8px;
+      color: var(--dim);
+    }
+
+    /* ===== QUIZ (MILLIONAIRE) STYLES ===== */
+    .quiz-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .prize-ladder {
+      background: var(--bg2);
+      border: 2px solid var(--border);
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    .prize-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px;
+      font-size: clamp(10px, 2.5vw, 14px);
+      color: var(--dim);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prize-item:last-child {
+      border-bottom: none;
+    }
+
+    .prize-item.current {
+      color: var(--amber);
+      font-weight: bold;
+      background: rgba(255, 176, 0, 0.1);
+    }
+
+    .prize-item.safe {
+      color: var(--green);
+    }
+
+    .question-box {
+      background: var(--bg2);
+      border: 3px solid var(--amber);
+      padding: 25px;
+      margin-bottom: 25px;
+      font-size: clamp(14px, 3.5vw, 20px);
+      line-height: 1.6;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .option-btn {
+      width: 100%;
+      padding: 15px;
+      text-align: left;
+      min-height: 60px;
+    }
+
+    .option-btn.correct {
+      color: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 0 15px rgba(57, 255, 20, 0.5);
+    }
+
+    .option-btn.wrong {
+      color: var(--danger);
+      border-color: var(--danger);
+      box-shadow: 0 0 15px rgba(255, 68, 68, 0.5);
+    }
+
+    .lifelines {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .lifeline-btn {
+      flex: 1;
+      min-width: 100px;
+      font-size: clamp(16px, 3vw, 20px);
+    }
+
+    /* ===== ELEMENT BLITZ STYLES ===== */
+    .challenge-display {
+      background: var(--bg2);
+      border: 3px solid var(--green);
+      padding: 40px;
+      margin: 30px 0;
+      text-align: center;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .challenge-text {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(24px, 6vw, 48px);
+      color: var(--green);
+      text-shadow: 0 0 12px rgba(57, 255, 20, 0.8);
+      line-height: 1.5;
+    }
+
+    .element-input {
+      width: 100%;
+      max-width: 400px;
+      margin: 20px auto;
+      display: block;
+      text-align: center;
+    }
+
+    .score-display {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .score-large {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(20px, 5vw, 36px);
+      color: var(--amber);
+      text-shadow: 0 0 12px rgba(255, 176, 0, 0.8);
+    }
+
+    /* ===== DIFFICULTY SELECT ===== */
+    .difficulty-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .difficulty-card {
+      background: var(--bg2);
+      border: 3px solid var(--border);
+      padding: 30px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .difficulty-card:hover {
+      border-color: var(--amber);
+      box-shadow: 0 0 20px rgba(255, 176, 0, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .difficulty-card h3 {
+      margin-bottom: 15px;
+    }
+
+    /* ===== UTILITY CLASSES ===== */
+    .text-center {
+      text-align: center;
+    }
+
+    .mt-10 { margin-top: 10px; }
+    .mt-20 { margin-top: 20px; }
+    .mt-30 { margin-top: 30px; }
+    .mb-10 { margin-bottom: 10px; }
+    .mb-20 { margin-bottom: 20px; }
+    .mb-30 { margin-bottom: 30px; }
+
+    .flex-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===== RESPONSIVE ADJUSTMENTS ===== */
+    @media (max-width: 768px) {
+      #app {
+        padding: 15px;
+      }
+
+      .modal {
+        padding: 20px;
+      }
+
+      .crossword-cell {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+      }
+
+      .game-card {
+        min-width: 100%;
+      }
+
+      .cards-container {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .crossword-cell {
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- App content will be rendered here by JavaScript -->
+  </div>
+
+  <script>
+    'use strict';
+
+    // ===== i18n SYSTEM =====
+    const SUPPORTED_LANGS = ['en', 'ru', 'kz'];
+
+    function normalizeLang(raw) {
+      const v = (raw || '').toString().toLowerCase();
+      if (v === 'kk' || v.startsWith('kk-') || v === 'kz' || v.startsWith('kz-')) return 'kz';
+      if (v === 'ru' || v.startsWith('ru-')) return 'ru';
+      return 'en';
+    }
+
+    function detectInitialLanguage() {
+      try {
+        const stored = localStorage.getItem('cq_language');
+        if (stored && SUPPORTED_LANGS.includes(stored)) return stored;
+      } catch (_) {}
+
+      const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]).filter(Boolean);
+      for (const l of langs) {
+        const norm = normalizeLang(l);
+        if (SUPPORTED_LANGS.includes(norm)) return norm;
+      }
+      return 'en';
+    }
+
+    let LANG = detectInitialLanguage();
+
+    const T = {
+      en: {
+        // Common
+        appTitle: 'CHEM QUEST',
+        metaDescription: 'ChemQuest - Retro chemistry learning games for students',
+        insertCoin: 'INSERT COIN TO START',
+        enterName: 'ENTER YOUR NAME',
+        start: 'START',
+        back: 'BACK',
+        play: 'PLAY',
+        playAgain: 'PLAY AGAIN',
+        leaderboard: 'LEADERBOARD',
+        player: 'PLAYER',
+        comingSoon: 'COMING SOON!',
+        logout: 'LOGOUT',
+        logoutConfirm: 'Are you sure you want to logout?',
+        unknownScreen: 'ERROR: Unknown screen',
+        finish: 'FINISH',
+        next: 'NEXT',
+        continue: 'CONTINUE',
+        quitTakePrize: 'QUIT & TAKE PRIZE',
+        youQuit: 'YOU QUIT',
+        pointsShort: 'PTS',
+        secondsShort: 's',
+        correctWas: 'Correct:',
+
+        // Hub
+        selectGame: 'SELECT GAME',
+        scanwordTitle: 'SCANWORD',
+        scanwordDesc: 'Chemistry crossword - race the clock',
+        millionaireTitle: 'MILLIONAIRE',
+        millionaireDesc: 'Chemistry quiz - win big or lose all',
+        blitzTitle: 'ELEMENT BLITZ',
+        blitzDesc: 'Name the element - before time runs out',
+
+        // Leaderboard
+        rank: 'RANK',
+        name: 'NAME',
+        score: 'SCORE',
+        date: 'DATE',
+        noScores: 'NO SCORES YET',
+
+        // Scanword
+        level: 'LEVEL',
+        submitWord: 'SUBMIT WORD',
+        clue: 'CLUE',
+        timeRemaining: 'TIME',
+        wordsComplete: 'WORDS',
+        allWordsComplete: 'ALL WORDS COMPLETE!',
+        correct: 'CORRECT!',
+        wrong: 'WRONG!',
+        timeout: 'TIME UP!',
+        levelComplete: 'LEVEL COMPLETE!',
+        nextLevel: 'NEXT LEVEL',
+        finalScore: 'FINAL SCORE',
+
+        // Millionaire
+        question: 'QUESTION',
+        usedLifeline: 'LIFELINE USED',
+        gameOver: 'GAME OVER',
+        youWin: 'YOU WIN!',
+        prizeWon: 'PRIZE WON',
+        lifeline5050: '50:50',
+        lifelineHint: 'HINT',
+        lifelineRemove: 'REMOVE ONE',
+        millionaireIntro: 'Answer 15 chemistry questions to win 1,000,000 points!',
+        wrongAnswerGameOver: 'Wrong answer = game over',
+        safeLevels: 'Safe levels at questions 5 and 10',
+        lifelines: 'LIFELINES',
+        remove2Wrong: 'Remove 2 wrong answers',
+        showExtraClue: 'Show extra clue',
+        remove1Wrong: 'Remove 1 wrong answer',
+
+        // Element Blitz
+        difficulty: 'DIFFICULTY',
+        easy: 'EASY',
+        medium: 'MEDIUM',
+        hard: 'HARD',
+        round: 'ROUND',
+        typeAnswer: 'TYPE YOUR ANSWER',
+        roundComplete: 'ROUND COMPLETE!',
+        blitzIntro: '10 elements per round - 30 seconds each',
+        elements1to20: 'Elements 1-20',
+        symbolToNameOnly: 'Symbol → Name only',
+        elements1to50: 'Elements 1-50',
+        symbolNameAtomic: 'Symbol ↔ Name<br/>Atomic number',
+        all118Elements: 'All 118 elements',
+        allChallengeTypes: 'All challenge types',
+        descSymbolToName: 'Type the element name',
+        descNameToSymbol: 'Type the element symbol',
+        descNumberToName: 'Type the element name for this atomic number',
+        descClueToName: 'Type the element name',
+        livesRemaining: 'Lives remaining',
+        ok: 'OK',
+
+        // Quiz Questions (Easy - Q1-20)
+        q1: 'What is the chemical formula for water?',
+        q1_opt0: 'H₂O', q1_opt1: 'CO₂', q1_opt2: 'O₂', q1_opt3: 'NaCl',
+        q1_hint: 'Two hydrogen, one oxygen',
+        q2: 'What is the chemical symbol for Gold?',
+        q2_opt0: 'Go', q2_opt1: 'Gd', q2_opt2: 'Au', q2_opt3: 'Ag',
+        q2_hint: 'From Latin "aurum"',
+        q3: 'What is the pH of pure water at 25°C?',
+        q3_opt0: '0', q3_opt1: '7', q3_opt2: '14', q3_opt3: '1',
+        q3_hint: 'Neutral pH',
+        q4: 'What is table salt chemically known as?',
+        q4_opt0: 'Calcium chloride', q4_opt1: 'Sodium chloride', q4_opt2: 'Potassium chloride', q4_opt3: 'Magnesium chloride',
+        q4_hint: 'Sodium and chlorine',
+        q5: 'What is the lightest element?',
+        q5_opt0: 'Helium', q5_opt1: 'Lithium', q5_opt2: 'Hydrogen', q5_opt3: 'Carbon',
+        q5_hint: 'Atomic number 1',
+        q6: 'Which gas do plants absorb from the air?',
+        q6_opt0: 'Oxygen', q6_opt1: 'Nitrogen', q6_opt2: 'Carbon dioxide', q6_opt3: 'Argon',
+        q6_hint: 'Used in photosynthesis',
+        q7: 'What is the chemical symbol for Iron?',
+        q7_opt0: 'Ir', q7_opt1: 'Fe', q7_opt2: 'In', q7_opt3: 'I',
+        q7_hint: 'From Latin "ferrum"',
+        q8: 'What do acids taste like?',
+        q8_opt0: 'Sweet', q8_opt1: 'Bitter', q8_opt2: 'Sour', q8_opt3: 'Salty',
+        q8_hint: 'Like lemon juice',
+        q9: 'What is the most abundant gas in Earth\'s atmosphere?',
+        q9_opt0: 'Oxygen', q9_opt1: 'Carbon dioxide', q9_opt2: 'Nitrogen', q9_opt3: 'Argon',
+        q9_hint: 'About 78%',
+        q10: 'What is the chemical formula for carbon dioxide?',
+        q10_opt0: 'CO', q10_opt1: 'CO₂', q10_opt2: 'C₂O', q10_opt3: 'O₂',
+        q10_hint: 'One carbon, two oxygen',
+        q11: 'Which element has the symbol "O"?',
+        q11_opt0: 'Osmium', q11_opt1: 'Oxygen', q11_opt2: 'Gold', q11_opt3: 'Oganesson',
+        q11_hint: 'Essential for breathing',
+        q12: 'What is the chemical symbol for Sodium?',
+        q12_opt0: 'So', q12_opt1: 'Sd', q12_opt2: 'Na', q12_opt3: 'S',
+        q12_hint: 'From Latin "natrium"',
+        q13: 'What state of matter is water at 100°C?',
+        q13_opt0: 'Solid', q13_opt1: 'Liquid', q13_opt2: 'Gas', q13_opt3: 'Plasma',
+        q13_hint: 'Boiling point',
+        q14: 'What is the hardest natural substance on Earth?',
+        q14_opt0: 'Gold', q14_opt1: 'Iron', q14_opt2: 'Diamond', q14_opt3: 'Quartz',
+        q14_hint: 'Form of carbon',
+        q15: 'What is dry ice made of?',
+        q15_opt0: 'Frozen water', q15_opt1: 'Solid nitrogen', q15_opt2: 'Solid carbon dioxide', q15_opt3: 'Solid oxygen',
+        q15_hint: 'Frozen CO₂',
+        q16: 'Which element has the symbol "C"?',
+        q16_opt0: 'Calcium', q16_opt1: 'Copper', q16_opt2: 'Carbon', q16_opt3: 'Chlorine',
+        q16_hint: 'In all organic molecules',
+        q17: 'What is the chemical formula for ammonia?',
+        q17_opt0: 'NH₃', q17_opt1: 'H₂O', q17_opt2: 'CH₄', q17_opt3: 'NO₂',
+        q17_hint: 'Nitrogen and hydrogen',
+        q18: 'What color does litmus paper turn in an acid?',
+        q18_opt0: 'Blue', q18_opt1: 'Red', q18_opt2: 'Green', q18_opt3: 'Yellow',
+        q18_hint: 'Opposite of base',
+        q19: 'What is the atomic number of Hydrogen?',
+        q19_opt0: '1', q19_opt1: '2', q19_opt2: '3', q19_opt3: '0',
+        q19_hint: 'First element',
+        q20: 'Which noble gas is most abundant in the atmosphere?',
+        q20_opt0: 'Neon', q20_opt1: 'Helium', q20_opt2: 'Argon', q20_opt3: 'Krypton',
+        q20_hint: 'About 1%',
+        q21: 'What is Avogadro\'s number approximately?',
+        q21_opt0: '6.02 × 10²³', q21_opt1: '3.14 × 10⁸', q21_opt2: '1.60 × 10⁻¹⁹', q21_opt3: '9.81 × 10¹',
+        q21_hint: 'Number of particles in a mole',
+        q22: 'What type of bond involves sharing electrons?',
+        q22_opt0: 'Ionic', q22_opt1: 'Covalent', q22_opt2: 'Metallic', q22_opt3: 'Hydrogen',
+        q22_hint: 'Share, not transfer',
+        q23: 'Which element has the highest electronegativity?',
+        q23_opt0: 'Oxygen', q23_opt1: 'Nitrogen', q23_opt2: 'Fluorine', q23_opt3: 'Chlorine',
+        q23_hint: 'Most electron-attracting',
+        q24: 'What is the molecular geometry of methane (CH₄)?',
+        q24_opt0: 'Linear', q24_opt1: 'Tetrahedral', q24_opt2: 'Trigonal planar', q24_opt3: 'Bent',
+        q24_hint: 'Four equal bonds',
+        q25: 'What is the oxidation state of oxygen in H₂O₂?',
+        q25_opt0: '-2', q25_opt1: '-1', q25_opt2: '0', q25_opt3: '+1',
+        q25_hint: 'Peroxide exception',
+        q26: 'Which scientist developed the periodic table?',
+        q26_opt0: 'Dalton', q26_opt1: 'Mendeleev', q26_opt2: 'Bohr', q26_opt3: 'Rutherford',
+        q26_hint: 'Russian chemist',
+        q27: 'What is the hybridization of carbon in ethene (C₂H₄)?',
+        q27_opt0: 'sp', q27_opt1: 'sp²', q27_opt2: 'sp³', q27_opt3: 'sp³d',
+        q27_hint: 'Double bond',
+        q28: 'What is the IUPAC name for vinegar\'s main acid?',
+        q28_opt0: 'Formic acid', q28_opt1: 'Ethanoic acid', q28_opt2: 'Propanoic acid', q28_opt3: 'Butanoic acid',
+        q28_hint: 'Two carbons',
+        q29: 'What is the electron configuration of Neon?',
+        q29_opt0: '1s² 2s² 2p⁶', q29_opt1: '1s² 2s² 2p⁴', q29_opt2: '1s² 2s² 2p⁵', q29_opt3: '1s² 2s¹',
+        q29_hint: 'Noble gas, atomic number 10',
+        q30: 'What type of reaction is photosynthesis?',
+        q30_opt0: 'Combustion', q30_opt1: 'Endothermic', q30_opt2: 'Exothermic', q30_opt3: 'Neutralization',
+        q30_hint: 'Absorbs energy',
+        q31: 'What is the functional group in alcohols?',
+        q31_opt0: '-COOH', q31_opt1: '-NH₂', q31_opt2: '-OH', q31_opt3: '-CHO',
+        q31_hint: 'Hydroxyl group',
+        q32: 'Which element is essential for all organic compounds?',
+        q32_opt0: 'Hydrogen', q32_opt1: 'Carbon', q32_opt2: 'Nitrogen', q32_opt3: 'Oxygen',
+        q32_hint: 'Basis of organic chemistry',
+        q33: 'What is the molar mass of water (H₂O)?',
+        q33_opt0: '16 g/mol', q33_opt1: '18 g/mol', q33_opt2: '20 g/mol', q33_opt3: '22 g/mol',
+        q33_hint: '2(1) + 16',
+        q34: 'What is formed when an acid reacts with a base?',
+        q34_opt0: 'Water only', q34_opt1: 'Salt only', q34_opt2: 'Salt and water', q34_opt3: 'Gas',
+        q34_hint: 'Neutralization products',
+        q35: 'Which scientist proposed the atomic theory?',
+        q35_opt0: 'Thomson', q35_opt1: 'Dalton', q35_opt2: 'Rutherford', q35_opt3: 'Bohr',
+        q35_hint: 'Early 1800s English chemist',
+        q36: 'What is the shape of a water molecule?',
+        q36_opt0: 'Linear', q36_opt1: 'Bent', q36_opt2: 'Tetrahedral', q36_opt3: 'Trigonal planar',
+        q36_hint: 'Two lone pairs on oxygen',
+        q37: 'What is the common name for dihydrogen monoxide?',
+        q37_opt0: 'Hydrogen peroxide', q37_opt1: 'Water', q37_opt2: 'Heavy water', q37_opt3: 'Ammonia',
+        q37_hint: 'H₂O',
+        q38: 'Which gas is produced when metals react with acids?',
+        q38_opt0: 'Oxygen', q38_opt1: 'Hydrogen', q38_opt2: 'Carbon dioxide', q38_opt3: 'Nitrogen',
+        q38_hint: 'Flammable gas',
+        q39: 'What is the charge of a proton?',
+        q39_opt0: '-1', q39_opt1: '0', q39_opt2: '+1', q39_opt3: '+2',
+        q39_hint: 'Positive charge',
+        q40: 'What is the main component of natural gas?',
+        q40_opt0: 'Ethane', q40_opt1: 'Propane', q40_opt2: 'Methane', q40_opt3: 'Butane',
+        q40_hint: 'CH₄',
+        q41: 'What is the Gibbs free energy change for a spontaneous reaction?',
+        q41_opt0: 'ΔG > 0', q41_opt1: 'ΔG < 0', q41_opt2: 'ΔG = 0', q41_opt3: 'ΔG = ΔH',
+        q41_hint: 'Negative for spontaneity',
+        q42: 'What is the point group symmetry of benzene?',
+        q42_opt0: 'C6v', q42_opt1: 'D6h', q42_opt2: 'D3h', q42_opt3: 'C6h',
+        q42_hint: 'Highest symmetry aromatic',
+        q43: 'What is the wavelength of the first line in the Balmer series?',
+        q43_opt0: '656 nm', q43_opt1: '486 nm', q43_opt2: '434 nm', q43_opt3: '410 nm',
+        q43_hint: 'Red hydrogen line',
+        q44: 'What type of crystal structure does sodium chloride have?',
+        q44_opt0: 'Body-centered cubic', q44_opt1: 'Face-centered cubic', q44_opt2: 'Simple cubic', q44_opt3: 'Hexagonal close-packed',
+        q44_hint: 'FCC structure',
+        q45: 'What is the rate-determining step in SN1 reactions?',
+        q45_opt0: 'Carbocation formation', q45_opt1: 'Nucleophile attack', q45_opt2: 'Leaving group departure', q45_opt3: 'Rearrangement',
+        q45_hint: 'Slowest step forms intermediate',
+        q46: 'What is the Haber process used to synthesize?',
+        q46_opt0: 'Sulfuric acid', q46_opt1: 'Ammonia', q46_opt2: 'Nitric acid', q46_opt3: 'Methanol',
+        q46_hint: 'N₂ + H₂ → NH₃',
+        q47: 'What is the crystal field splitting energy symbol?',
+        q47_opt0: 'Δₒ', q47_opt1: 'Δₜ', q47_opt2: 'λ', q47_opt3: 'ε',
+        q47_hint: 'Delta octahedral',
+        q48: 'Which quantum number describes orbital shape?',
+        q48_opt0: 'n', q48_opt1: 'l', q48_opt2: 'm', q48_opt3: 's',
+        q48_hint: 'Angular momentum',
+        q49: 'What is the enthalpy change for bond breaking?',
+        q49_opt0: 'Always negative', q49_opt1: 'Always positive', q49_opt2: 'Can be either', q49_opt3: 'Zero',
+        q49_hint: 'Endothermic process',
+        q50: 'What is the Wurtz reaction used for?',
+        q50_opt0: 'Halogenation', q50_opt1: 'Coupling alkyl halides', q50_opt2: 'Esterification', q50_opt3: 'Nitration',
+        q50_hint: 'Forms C-C bonds',
+        q51: 'What is the electron count in ferrocene?',
+        q51_opt0: '16', q51_opt1: '18', q51_opt2: '20', q51_opt3: '22',
+        q51_hint: '18-electron rule',
+        q52: 'What is the Henderson-Hasselbalch equation used for?',
+        q52_opt0: 'Reaction rate', q52_opt1: 'pH of buffers', q52_opt2: 'Cell potential', q52_opt3: 'Equilibrium constant',
+        q52_hint: 'Buffer pH calculation',
+        q53: 'What is the coordination number of a BCC structure?',
+        q53_opt0: '6', q53_opt1: '8', q53_opt2: '12', q53_opt3: '4',
+        q53_hint: 'Body-centered cubic',
+        q54: 'What is the Pauli exclusion principle?',
+        q54_opt0: 'Electrons repel', q54_opt1: 'No two electrons can have identical quantum numbers', q54_opt2: 'Electrons orbit nucleus', q54_opt3: 'Energy is quantized',
+        q54_hint: 'Quantum state uniqueness',
+        q55: 'What is the common ion effect?',
+        q55_opt0: 'Increased solubility', q55_opt1: 'Decreased solubility', q55_opt2: 'No change', q55_opt3: 'Phase change',
+        q55_hint: 'Shifts equilibrium',
+        q56: 'What is the Ostwald process used to make?',
+        q56_opt0: 'Ammonia', q56_opt1: 'Nitric acid', q56_opt2: 'Sulfuric acid', q56_opt3: 'Hydrochloric acid',
+        q56_hint: 'Oxidation of NH₃',
+        q57: 'What is the VSEPR theory used to predict?',
+        q57_opt0: 'Bond energy', q57_opt1: 'Molecular geometry', q57_opt2: 'Reaction rate', q57_opt3: 'Melting point',
+        q57_hint: 'Electron pair repulsion',
+        q58: 'What is a racemic mixture?',
+        q58_opt0: '50:50 enantiomers', q58_opt1: 'Mixture of isotopes', q58_opt2: 'Mixture of elements', q58_opt3: 'Saturated solution',
+        q58_hint: 'Equal optical isomers',
+        q59: 'What is the lanthanide contraction?',
+        q59_opt0: 'Decrease in atomic radius', q59_opt1: 'Increase in atomic radius', q59_opt2: 'Nuclear decay', q59_opt3: 'Ionization',
+        q59_hint: 'f-orbital shielding effect',
+        q60: 'What is the Schrödinger equation used for?',
+        q60_opt0: 'Chemical reactions', q60_opt1: 'Wave functions', q60_opt2: 'Thermodynamics', q60_opt3: 'Kinetics',
+        q60_hint: 'Quantum mechanics',
+
+        // Elements (first 20 for easy mode)
+        el_hydrogen: 'Hydrogen',
+        el_helium: 'Helium',
+        el_lithium: 'Lithium',
+        el_beryllium: 'Beryllium',
+        el_boron: 'Boron',
+        el_carbon: 'Carbon',
+        el_nitrogen: 'Nitrogen',
+        el_oxygen: 'Oxygen',
+        el_fluorine: 'Fluorine',
+        el_neon: 'Neon',
+        el_sodium: 'Sodium',
+        el_magnesium: 'Magnesium',
+        el_aluminum: 'Aluminum',
+        el_silicon: 'Silicon',
+        el_phosphorus: 'Phosphorus',
+        el_sulfur: 'Sulfur',
+        el_chlorine: 'Chlorine',
+        el_argon: 'Argon',
+        el_potassium: 'Potassium',
+        el_calcium: 'Calcium',
+
+        // Element Clues (all 118)
+        clue_hydrogen: 'Lightest element, powers the sun',
+        clue_helium: 'Makes balloons float, second lightest',
+        clue_lithium: 'Used in rechargeable batteries',
+        clue_beryllium: 'Light metal used in aerospace',
+        clue_boron: 'Metalloid used in fiberglass',
+        clue_carbon: 'Basis of all organic life, forms diamond',
+        clue_nitrogen: 'Makes up 78% of atmosphere',
+        clue_oxygen: 'Essential for breathing, 21% of air',
+        clue_fluorine: 'Most reactive element, in toothpaste',
+        clue_neon: 'Noble gas used in bright signs',
+        clue_sodium: 'Soft metal, explodes in water',
+        clue_magnesium: 'Burns with bright white flame',
+        clue_aluminum: 'Light metal used in cans and foil',
+        clue_silicon: 'Semiconductor, basis of computer chips',
+        clue_phosphorus: 'Glows in the dark, in matches',
+        clue_sulfur: 'Yellow element, smells like rotten eggs',
+        clue_chlorine: 'Green gas, used to purify water',
+        clue_argon: 'Noble gas, fills light bulbs',
+        clue_potassium: 'Soft metal, essential for nerves',
+        clue_calcium: 'Strengthens bones and teeth',
+        clue_scandium: 'Rare transition metal',
+        clue_titanium: 'Strong, light metal for aircraft',
+        clue_vanadium: 'Strengthens steel alloys',
+        clue_chromium: 'Shiny metal for plating',
+        clue_manganese: 'In steel and batteries',
+        clue_iron: 'Magnetic metal, in blood',
+        clue_cobalt: 'Blue pigment, in vitamin B12',
+        clue_nickel: 'In coins and stainless steel',
+        clue_copper: 'Reddish metal, conducts electricity',
+        clue_zinc: 'Galvanizes steel, in batteries',
+        clue_gallium: 'Melts in your hand (29°C)',
+        clue_germanium: 'Semiconductor metalloid',
+        clue_arsenic: 'Poisonous metalloid',
+        clue_selenium: 'In photocopiers, essential trace element',
+        clue_bromine: 'Red-brown liquid at room temperature',
+        clue_krypton: 'Noble gas, in Superman\'s planet',
+        clue_rubidium: 'Soft alkali metal',
+        clue_strontium: 'Red fireworks color',
+        clue_yttrium: 'In superconductors and LEDs',
+        clue_zirconium: 'Diamond substitute in jewelry',
+        clue_niobium: 'Superconducting metal',
+        clue_molybdenum: 'In high-strength steel',
+        clue_technetium: 'First synthetic element',
+        clue_ruthenium: 'Platinum group metal',
+        clue_rhodium: 'Most expensive metal, in catalysts',
+        clue_palladium: 'In catalytic converters',
+        clue_silver: 'Best conductor of electricity',
+        clue_cadmium: 'Toxic metal, in batteries',
+        clue_indium: 'In touchscreens and LCDs',
+        clue_tin: 'In bronze and solder',
+        clue_antimony: 'Flame retardant metalloid',
+        clue_tellurium: 'Rare metalloid in solar cells',
+        clue_iodine: 'Purple vapor, antiseptic',
+        clue_xenon: 'Noble gas in car headlights',
+        clue_cesium: 'Most reactive alkali metal',
+        clue_barium: 'Green fireworks, in X-rays',
+        clue_lanthanum: 'First lanthanide element',
+        clue_cerium: 'In lighter flints',
+        clue_praseodymium: 'Green glass pigment',
+        clue_neodymium: 'Strongest permanent magnets',
+        clue_promethium: 'Radioactive lanthanide',
+        clue_samarium: 'In strong magnets',
+        clue_europium: 'Red phosphor in TVs',
+        clue_gadolinium: 'MRI contrast agent',
+        clue_terbium: 'Green phosphors',
+        clue_dysprosium: 'In high-power magnets',
+        clue_holmium: 'Strongest magnetic moment',
+        clue_erbium: 'Pink glass colorant',
+        clue_thulium: 'Rarest stable lanthanide',
+        clue_ytterbium: 'In atomic clocks',
+        clue_lutetium: 'Last lanthanide',
+        clue_hafnium: 'In nuclear reactor control rods',
+        clue_tantalum: 'In surgical implants',
+        clue_tungsten: 'Highest melting point metal',
+        clue_rhenium: 'One of rarest elements',
+        clue_osmium: 'Densest naturally occurring element',
+        clue_iridium: 'Second densest element',
+        clue_platinum: 'Precious metal in catalysts',
+        clue_gold: 'Most malleable element, precious metal',
+        clue_mercury: 'Liquid metal at room temperature',
+        clue_thallium: 'Toxic metal, rat poison',
+        clue_lead: 'Dense soft metal, shields radiation',
+        clue_bismuth: 'In Pepto-Bismol medicine',
+        clue_polonium: 'Highly radioactive, discovered by Curie',
+        clue_astatine: 'Rarest naturally occurring element',
+        clue_radon: 'Radioactive noble gas',
+        clue_francium: 'Most reactive element',
+        clue_radium: 'Glows in the dark, radioactive',
+        clue_actinium: 'First actinide element',
+        clue_thorium: 'Potential nuclear fuel',
+        clue_protactinium: 'Rare radioactive actinide',
+        clue_uranium: 'Nuclear fuel and weapons',
+        clue_neptunium: 'First transuranium element',
+        clue_plutonium: 'Nuclear weapons material',
+        clue_americium: 'In smoke detectors',
+        clue_curium: 'Named after Marie Curie',
+        clue_berkelium: 'Named after Berkeley',
+        clue_californium: 'Named after California',
+        clue_einsteinium: 'Named after Einstein',
+        clue_fermium: 'Named after Fermi',
+        clue_mendelevium: 'Named after Mendeleev',
+        clue_nobelium: 'Named after Nobel',
+        clue_lawrencium: 'Named after Lawrence',
+        clue_rutherfordium: 'Named after Rutherford',
+        clue_dubnium: 'Named after Dubna',
+        clue_seaborgium: 'Named after Seaborg',
+        clue_bohrium: 'Named after Bohr',
+        clue_hassium: 'Named after Hesse',
+        clue_meitnerium: 'Named after Meitner',
+        clue_darmstadtium: 'Named after Darmstadt',
+        clue_roentgenium: 'Named after Röntgen',
+        clue_copernicium: 'Named after Copernicus',
+        clue_nihonium: 'First element discovered in Asia',
+        clue_flerovium: 'Named after Flerov',
+        clue_moscovium: 'Named after Moscow',
+        clue_livermorium: 'Named after Livermore',
+        clue_tennessine: 'Named after Tennessee',
+        clue_oganesson: 'Heaviest known element',
+      },
+      ru: {
+        // Common
+        appTitle: 'CHEM QUEST',
+        metaDescription: 'ChemQuest - ретро-игры для изучения химии для школьников',
+        insertCoin: 'ВСТАВЬТЕ МОНЕТУ ДЛЯ СТАРТА',
+        enterName: 'ВВЕДИТЕ ВАШЕ ИМЯ',
+        start: 'СТАРТ',
+        back: 'НАЗАД',
+        play: 'ИГРАТЬ',
+        playAgain: 'ИГРАТЬ СНОВА',
+        leaderboard: 'ТАБЛИЦА ЛИДЕРОВ',
+        player: 'ИГРОК',
+        comingSoon: 'СКОРО!',
+        logout: 'ВЫХОД',
+        logoutConfirm: 'Вы уверены, что хотите выйти?',
+        unknownScreen: 'ОШИБКА: Неизвестный экран',
+        finish: 'ФИНИШ',
+        next: 'ДАЛЕЕ',
+        continue: 'ПРОДОЛЖИТЬ',
+        quitTakePrize: 'ЗАБРАТЬ ВЫИГРЫШ',
+        youQuit: 'ВЫ ВЫШЛИ',
+        pointsShort: 'ОЧК',
+        secondsShort: 'с',
+        correctWas: 'Правильный ответ:',
+
+        // Hub
+        selectGame: 'ВЫБЕРИТЕ ИГРУ',
+        scanwordTitle: 'СКАНВОРД',
+        scanwordDesc: 'Химический кроссворд - гонка со временем',
+        millionaireTitle: 'МИЛЛИОНЕР',
+        millionaireDesc: 'Химическая викторина - выиграй или потеряй всё',
+        blitzTitle: 'БЛИЦ ЭЛЕМЕНТОВ',
+        blitzDesc: 'Назови элемент - пока не вышло время',
+
+        // Leaderboard
+        rank: 'МЕСТО',
+        name: 'ИМЯ',
+        score: 'СЧЕТ',
+        date: 'ДАТА',
+        noScores: 'ПОКА НЕТ РЕЗУЛЬТАТОВ',
+
+        // Scanword
+        level: 'УРОВЕНЬ',
+        submitWord: 'ПРОВЕРИТЬ СЛОВО',
+        clue: 'ПОДСКАЗКА',
+        timeRemaining: 'ВРЕМЯ',
+        wordsComplete: 'СЛОВА',
+        allWordsComplete: 'ВСЕ СЛОВА ГОТОВЫ!',
+        correct: 'ПРАВИЛЬНО!',
+        wrong: 'НЕВЕРНО!',
+        timeout: 'ВРЕМЯ ВЫШЛО!',
+        levelComplete: 'УРОВЕНЬ ПРОЙДЕН!',
+        nextLevel: 'СЛЕДУЮЩИЙ УРОВЕНЬ',
+        finalScore: 'ИТОГОВЫЙ СЧЕТ',
+
+        // Millionaire
+        question: 'ВОПРОС',
+        usedLifeline: 'ПОДСКАЗКА ИСПОЛЬЗОВАНА',
+        gameOver: 'ИГРА ОКОНЧЕНА',
+        youWin: 'ВЫ ВЫИГРАЛИ!',
+        prizeWon: 'ВЫИГРЫШ',
+        lifeline5050: '50:50',
+        lifelineHint: 'ПОДСКАЗКА',
+        lifelineRemove: 'УБРАТЬ ОДИН',
+        millionaireIntro: 'Ответьте на 15 вопросов по химии, чтобы выиграть 1,000,000 очков!',
+        wrongAnswerGameOver: 'Неверный ответ = конец игры',
+        safeLevels: 'Безопасные уровни на вопросах 5 и 10',
+        lifelines: 'ПОДСКАЗКИ',
+        remove2Wrong: 'Убрать 2 неверных ответа',
+        showExtraClue: 'Показать дополнительную подсказку',
+        remove1Wrong: 'Убрать 1 неверный ответ',
+
+        // Element Blitz
+        difficulty: 'СЛОЖНОСТЬ',
+        easy: 'ЛЕГКО',
+        medium: 'СРЕДНЕ',
+        hard: 'СЛОЖНО',
+        round: 'РАУНД',
+        typeAnswer: 'ВВЕДИТЕ ОТВЕТ',
+        roundComplete: 'РАУНД ЗАВЕРШЕН!',
+        blitzIntro: '10 элементов в раунде - по 30 секунд на каждый',
+        elements1to20: 'Элементы 1-20',
+        symbolToNameOnly: 'Символ → Название',
+        elements1to50: 'Элементы 1-50',
+        symbolNameAtomic: 'Символ ↔ Название<br/>Атомный номер',
+        all118Elements: 'Все 118 элементов',
+        allChallengeTypes: 'Все типы заданий',
+        descSymbolToName: 'Введите название элемента',
+        descNameToSymbol: 'Введите символ элемента',
+        descNumberToName: 'Введите название элемента по атомному номеру',
+        descClueToName: 'Введите название элемента',
+        livesRemaining: 'Осталось жизней',
+        ok: 'ОК',
+
+        // Quiz Questions
+        q1: 'Какая химическая формула у воды?',
+        q1_opt0: 'H₂O', q1_opt1: 'CO₂', q1_opt2: 'O₂', q1_opt3: 'NaCl',
+        q1_hint: 'Два водорода, один кислород',
+        q2: 'Какой химический символ у золота?',
+        q2_opt0: 'Go', q2_opt1: 'Gd', q2_opt2: 'Au', q2_opt3: 'Ag',
+        q2_hint: 'От латинского "aurum"',
+        q3: 'Какой pH у чистой воды при 25°C?',
+        q3_opt0: '0', q3_opt1: '7', q3_opt2: '14', q3_opt3: '1',
+        q3_hint: 'Нейтральный pH',
+        q4: 'Как химически называется поваренная соль?',
+        q4_opt0: 'Хлорид кальция', q4_opt1: 'Хлорид натрия', q4_opt2: 'Хлорид калия', q4_opt3: 'Хлорид магния',
+        q4_hint: 'Натрий и хлор',
+        q5: 'Какой элемент самый лёгкий?',
+        q5_opt0: 'Гелий', q5_opt1: 'Литий', q5_opt2: 'Водород', q5_opt3: 'Углерод',
+        q5_hint: 'Атомный номер 1',
+        q6: 'Какой газ поглощают растения из воздуха?',
+        q6_opt0: 'Кислород', q6_opt1: 'Азот', q6_opt2: 'Углекислый газ', q6_opt3: 'Аргон',
+        q6_hint: 'Используется в фотосинтезе',
+        q7: 'Какой химический символ у железа?',
+        q7_opt0: 'Ir', q7_opt1: 'Fe', q7_opt2: 'In', q7_opt3: 'I',
+        q7_hint: 'От латинского "ferrum"',
+        q8: 'Какой вкус у кислот?',
+        q8_opt0: 'Сладкий', q8_opt1: 'Горький', q8_opt2: 'Кислый', q8_opt3: 'Солёный',
+        q8_hint: 'Как лимонный сок',
+        q9: 'Какой газ наиболее распространён в атмосфере Земли?',
+        q9_opt0: 'Кислород', q9_opt1: 'Углекислый газ', q9_opt2: 'Азот', q9_opt3: 'Аргон',
+        q9_hint: 'Около 78%',
+        q10: 'Какая химическая формула у углекислого газа?',
+        q10_opt0: 'CO', q10_opt1: 'CO₂', q10_opt2: 'C₂O', q10_opt3: 'O₂',
+        q10_hint: 'Один углерод, два кислорода',
+        q11: 'Какой элемент имеет символ "O"?',
+        q11_opt0: 'Осмий', q11_opt1: 'Кислород', q11_opt2: 'Золото', q11_opt3: 'Оганесон',
+        q11_hint: 'Необходим для дыхания',
+        q12: 'Каков химический символ натрия?',
+        q12_opt0: 'So', q12_opt1: 'Sd', q12_opt2: 'Na', q12_opt3: 'S',
+        q12_hint: 'От латинского "natrium"',
+        q13: 'В каком агрегатном состоянии находится вода при 100°C?',
+        q13_opt0: 'Твёрдое', q13_opt1: 'Жидкое', q13_opt2: 'Газообразное', q13_opt3: 'Плазма',
+        q13_hint: 'Точка кипения',
+        q14: 'Какое самое твёрдое природное вещество на Земле?',
+        q14_opt0: 'Золото', q14_opt1: 'Железо', q14_opt2: 'Алмаз', q14_opt3: 'Кварц',
+        q14_hint: 'Форма углерода',
+        q15: 'Из чего состоит сухой лёд?',
+        q15_opt0: 'Замёрзшая вода', q15_opt1: 'Твёрдый азот', q15_opt2: 'Твёрдый углекислый газ', q15_opt3: 'Твёрдый кислород',
+        q15_hint: 'Замороженный CO₂',
+        q16: 'Какой элемент имеет символ "C"?',
+        q16_opt0: 'Кальций', q16_opt1: 'Медь', q16_opt2: 'Углерод', q16_opt3: 'Хлор',
+        q16_hint: 'Во всех органических молекулах',
+        q17: 'Какая химическая формула аммиака?',
+        q17_opt0: 'NH₃', q17_opt1: 'H₂O', q17_opt2: 'CH₄', q17_opt3: 'NO₂',
+        q17_hint: 'Азот и водород',
+        q18: 'Какой цвет приобретает лакмусовая бумажка в кислоте?',
+        q18_opt0: 'Синий', q18_opt1: 'Красный', q18_opt2: 'Зелёный', q18_opt3: 'Жёлтый',
+        q18_hint: 'Противоположность основанию',
+        q19: 'Каков атомный номер водорода?',
+        q19_opt0: '1', q19_opt1: '2', q19_opt2: '3', q19_opt3: '0',
+        q19_hint: 'Первый элемент',
+        q20: 'Какой благородный газ наиболее распространён в атмосфере?',
+        q20_opt0: 'Неон', q20_opt1: 'Гелий', q20_opt2: 'Аргон', q20_opt3: 'Криптон',
+        q20_hint: 'Примерно 1%',
+        q21: 'Чему приблизительно равно число Авогадро?',
+        q21_opt0: '6.02 × 10²³', q21_opt1: '3.14 × 10⁸', q21_opt2: '1.60 × 10⁻¹⁹', q21_opt3: '9.81 × 10¹',
+        q21_hint: 'Количество частиц в моле',
+        q22: 'Какой тип связи включает обмен электронами?',
+        q22_opt0: 'Ионная', q22_opt1: 'Ковалентная', q22_opt2: 'Металлическая', q22_opt3: 'Водородная',
+        q22_hint: 'Делятся, а не передают',
+        q23: 'Какой элемент имеет наивысшую электроотрицательность?',
+        q23_opt0: 'Кислород', q23_opt1: 'Азот', q23_opt2: 'Фтор', q23_opt3: 'Хлор',
+        q23_hint: 'Сильнее всех притягивает электроны',
+        q24: 'Какова молекулярная геометрия метана (CH₄)?',
+        q24_opt0: 'Линейная', q24_opt1: 'Тетраэдрическая', q24_opt2: 'Треугольная плоская', q24_opt3: 'Угловая',
+        q24_hint: 'Четыре одинаковые связи',
+        q25: 'Какова степень окисления кислорода в H₂O₂?',
+        q25_opt0: '-2', q25_opt1: '-1', q25_opt2: '0', q25_opt3: '+1',
+        q25_hint: 'Исключение пероксида',
+        q26: 'Какой учёный разработал периодическую таблицу?',
+        q26_opt0: 'Дальтон', q26_opt1: 'Менделеев', q26_opt2: 'Бор', q26_opt3: 'Резерфорд',
+        q26_hint: 'Российский химик',
+        q27: 'Какова гибридизация углерода в этене (C₂H₄)?',
+        q27_opt0: 'sp', q27_opt1: 'sp²', q27_opt2: 'sp³', q27_opt3: 'sp³d',
+        q27_hint: 'Двойная связь',
+        q28: 'Каково название по ИЮПАК основной кислоты уксуса?',
+        q28_opt0: 'Муравьиная кислота', q28_opt1: 'Этановая кислота', q28_opt2: 'Пропановая кислота', q28_opt3: 'Бутановая кислота',
+        q28_hint: 'Два углерода',
+        q29: 'Какова электронная конфигурация неона?',
+        q29_opt0: '1s² 2s² 2p⁶', q29_opt1: '1s² 2s² 2p⁴', q29_opt2: '1s² 2s² 2p⁵', q29_opt3: '1s² 2s¹',
+        q29_hint: 'Благородный газ, атомный номер 10',
+        q30: 'Какой тип реакции представляет фотосинтез?',
+        q30_opt0: 'Горение', q30_opt1: 'Эндотермическая', q30_opt2: 'Экзотермическая', q30_opt3: 'Нейтрализация',
+        q30_hint: 'Поглощает энергию',
+        q31: 'Какова функциональная группа в спиртах?',
+        q31_opt0: '-COOH', q31_opt1: '-NH₂', q31_opt2: '-OH', q31_opt3: '-CHO',
+        q31_hint: 'Гидроксильная группа',
+        q32: 'Какой элемент необходим для всех органических соединений?',
+        q32_opt0: 'Водород', q32_opt1: 'Углерод', q32_opt2: 'Азот', q32_opt3: 'Кислород',
+        q32_hint: 'Основа органической химии',
+        q33: 'Какова молярная масса воды (H₂O)?',
+        q33_opt0: '16 г/моль', q33_opt1: '18 г/моль', q33_opt2: '20 г/моль', q33_opt3: '22 г/моль',
+        q33_hint: '2(1) + 16',
+        q34: 'Что образуется при реакции кислоты с основанием?',
+        q34_opt0: 'Только вода', q34_opt1: 'Только соль', q34_opt2: 'Соль и вода', q34_opt3: 'Газ',
+        q34_hint: 'Продукты нейтрализации',
+        q35: 'Какой учёный предложил атомную теорию?',
+        q35_opt0: 'Томсон', q35_opt1: 'Дальтон', q35_opt2: 'Резерфорд', q35_opt3: 'Бор',
+        q35_hint: 'Английский химик начала 1800-х',
+        q36: 'Какова форма молекулы воды?',
+        q36_opt0: 'Линейная', q36_opt1: 'Угловая', q36_opt2: 'Тетраэдрическая', q36_opt3: 'Треугольная плоская',
+        q36_hint: 'Две неподелённые пары на кислороде',
+        q37: 'Как обычно называют дигидрогена монооксид?',
+        q37_opt0: 'Пероксид водорода', q37_opt1: 'Вода', q37_opt2: 'Тяжёлая вода', q37_opt3: 'Аммиак',
+        q37_hint: 'H₂O',
+        q38: 'Какой газ образуется при реакции металлов с кислотами?',
+        q38_opt0: 'Кислород', q38_opt1: 'Водород', q38_opt2: 'Углекислый газ', q38_opt3: 'Азот',
+        q38_hint: 'Горючий газ',
+        q39: 'Каков заряд протона?',
+        q39_opt0: '-1', q39_opt1: '0', q39_opt2: '+1', q39_opt3: '+2',
+        q39_hint: 'Положительный заряд',
+        q40: 'Каков основной компонент природного газа?',
+        q40_opt0: 'Этан', q40_opt1: 'Пропан', q40_opt2: 'Метан', q40_opt3: 'Бутан',
+        q40_hint: 'CH₄',
+        q41: 'Каково изменение свободной энергии Гиббса для спонтанной реакции?',
+        q41_opt0: 'ΔG > 0', q41_opt1: 'ΔG < 0', q41_opt2: 'ΔG = 0', q41_opt3: 'ΔG = ΔH',
+        q41_hint: 'Отрицательное для спонтанности',
+        q42: 'Какова точечная группа симметрии бензола?',
+        q42_opt0: 'C6v', q42_opt1: 'D6h', q42_opt2: 'D3h', q42_opt3: 'C6h',
+        q42_hint: 'Наивысшая симметрия ароматического соединения',
+        q43: 'Какова длина волны первой линии серии Бальмера?',
+        q43_opt0: '656 нм', q43_opt1: '486 нм', q43_opt2: '434 нм', q43_opt3: '410 нм',
+        q43_hint: 'Красная линия водорода',
+        q44: 'Какую кристаллическую структуру имеет хлорид натрия?',
+        q44_opt0: 'Объёмно-центрированная кубическая', q44_opt1: 'Гранецентрированная кубическая', q44_opt2: 'Простая кубическая', q44_opt3: 'Гексагональная плотноупакованная',
+        q44_hint: 'ГЦК структура',
+        q45: 'Какова лимитирующая стадия в SN1 реакциях?',
+        q45_opt0: 'Образование карбокатиона', q45_opt1: 'Атака нуклеофила', q45_opt2: 'Уход уходящей группы', q45_opt3: 'Перегруппировка',
+        q45_hint: 'Самая медленная стадия образует промежуточное соединение',
+        q46: 'Для синтеза чего используется процесс Габера?',
+        q46_opt0: 'Серной кислоты', q46_opt1: 'Аммиака', q46_opt2: 'Азотной кислоты', q46_opt3: 'Метанола',
+        q46_hint: 'N₂ + H₂ → NH₃',
+        q47: 'Каков символ энергии расщепления кристаллического поля?',
+        q47_opt0: 'Δₒ', q47_opt1: 'Δₜ', q47_opt2: 'λ', q47_opt3: 'ε',
+        q47_hint: 'Дельта октаэдрическая',
+        q48: 'Какое квантовое число описывает форму орбитали?',
+        q48_opt0: 'n', q48_opt1: 'l', q48_opt2: 'm', q48_opt3: 's',
+        q48_hint: 'Угловой момент',
+        q49: 'Каково изменение энтальпии при разрыве связи?',
+        q49_opt0: 'Всегда отрицательное', q49_opt1: 'Всегда положительное', q49_opt2: 'Может быть любым', q49_opt3: 'Ноль',
+        q49_hint: 'Эндотермический процесс',
+        q50: 'Для чего используется реакция Вюрца?',
+        q50_opt0: 'Галогенирование', q50_opt1: 'Сочетание алкилгалогенидов', q50_opt2: 'Этерификация', q50_opt3: 'Нитрование',
+        q50_hint: 'Образует C-C связи',
+        q51: 'Сколько электронов в ферроцене?',
+        q51_opt0: '16', q51_opt1: '18', q51_opt2: '20', q51_opt3: '22',
+        q51_hint: 'Правило 18 электронов',
+        q52: 'Для чего используется уравнение Гендерсона-Хассельбаха?',
+        q52_opt0: 'Скорость реакции', q52_opt1: 'pH буферов', q52_opt2: 'Потенциал ячейки', q52_opt3: 'Константа равновесия',
+        q52_hint: 'Расчёт pH буфера',
+        q53: 'Каково координационное число структуры ОЦК?',
+        q53_opt0: '6', q53_opt1: '8', q53_opt2: '12', q53_opt3: '4',
+        q53_hint: 'Объёмно-центрированная кубическая',
+        q54: 'Что такое принцип исключения Паули?',
+        q54_opt0: 'Электроны отталкиваются', q54_opt1: 'Два электрона не могут иметь идентичные квантовые числа', q54_opt2: 'Электроны вращаются вокруг ядра', q54_opt3: 'Энергия квантована',
+        q54_hint: 'Уникальность квантового состояния',
+        q55: 'Что такое эффект общего иона?',
+        q55_opt0: 'Повышенная растворимость', q55_opt1: 'Пониженная растворимость', q55_opt2: 'Без изменений', q55_opt3: 'Фазовый переход',
+        q55_hint: 'Смещает равновесие',
+        q56: 'Для производства чего используется процесс Оствальда?',
+        q56_opt0: 'Аммиака', q56_opt1: 'Азотной кислоты', q56_opt2: 'Серной кислоты', q56_opt3: 'Соляной кислоты',
+        q56_hint: 'Окисление NH₃',
+        q57: 'Для предсказания чего используется теория ОЭПВО?',
+        q57_opt0: 'Энергия связи', q57_opt1: 'Молекулярная геометрия', q57_opt2: 'Скорость реакции', q57_opt3: 'Температура плавления',
+        q57_hint: 'Отталкивание электронных пар',
+        q58: 'Что такое рацемическая смесь?',
+        q58_opt0: '50:50 энантиомеров', q58_opt1: 'Смесь изотопов', q58_opt2: 'Смесь элементов', q58_opt3: 'Насыщенный раствор',
+        q58_hint: 'Равные оптические изомеры',
+        q59: 'Что такое лантаноидное сжатие?',
+        q59_opt0: 'Уменьшение атомного радиуса', q59_opt1: 'Увеличение атомного радиуса', q59_opt2: 'Ядерный распад', q59_opt3: 'Ионизация',
+        q59_hint: 'Эффект экранирования f-орбиталей',
+        q60: 'Для чего используется уравнение Шрёдингера?',
+        q60_opt0: 'Химические реакции', q60_opt1: 'Волновые функции', q60_opt2: 'Термодинамика', q60_opt3: 'Кинетика',
+        q60_hint: 'Квантовая механика',
+
+        // Elements (all 118)
+        el_hydrogen: 'Водород',
+        el_helium: 'Гелий',
+        el_lithium: 'Литий',
+        el_beryllium: 'Бериллий',
+        el_boron: 'Бор',
+        el_carbon: 'Углерод',
+        el_nitrogen: 'Азот',
+        el_oxygen: 'Кислород',
+        el_fluorine: 'Фтор',
+        el_neon: 'Неон',
+        el_sodium: 'Натрий',
+        el_magnesium: 'Магний',
+        el_aluminum: 'Алюминий',
+        el_silicon: 'Кремний',
+        el_phosphorus: 'Фосфор',
+        el_sulfur: 'Сера',
+        el_chlorine: 'Хлор',
+        el_argon: 'Аргон',
+        el_potassium: 'Калий',
+        el_calcium: 'Кальций',
+        el_scandium: 'Скандий',
+        el_titanium: 'Титан',
+        el_vanadium: 'Ванадий',
+        el_chromium: 'Хром',
+        el_manganese: 'Марганец',
+        el_iron: 'Железо',
+        el_cobalt: 'Кобальт',
+        el_nickel: 'Никель',
+        el_copper: 'Медь',
+        el_zinc: 'Цинк',
+        el_gallium: 'Галлий',
+        el_germanium: 'Германий',
+        el_arsenic: 'Мышьяк',
+        el_selenium: 'Селен',
+        el_bromine: 'Бром',
+        el_krypton: 'Криптон',
+        el_rubidium: 'Рубидий',
+        el_strontium: 'Стронций',
+        el_yttrium: 'Иттрий',
+        el_zirconium: 'Цирконий',
+        el_niobium: 'Ниобий',
+        el_molybdenum: 'Молибден',
+        el_technetium: 'Технеций',
+        el_ruthenium: 'Рутений',
+        el_rhodium: 'Родий',
+        el_palladium: 'Палладий',
+        el_silver: 'Серебро',
+        el_cadmium: 'Кадмий',
+        el_indium: 'Индий',
+        el_tin: 'Олово',
+        el_antimony: 'Сурьма',
+        el_tellurium: 'Теллур',
+        el_iodine: 'Йод',
+        el_xenon: 'Ксенон',
+        el_cesium: 'Цезий',
+        el_barium: 'Барий',
+        el_lanthanum: 'Лантан',
+        el_cerium: 'Церий',
+        el_praseodymium: 'Празеодим',
+        el_neodymium: 'Неодим',
+        el_promethium: 'Прометий',
+        el_samarium: 'Самарий',
+        el_europium: 'Европий',
+        el_gadolinium: 'Гадолиний',
+        el_terbium: 'Тербий',
+        el_dysprosium: 'Диспрозий',
+        el_holmium: 'Гольмий',
+        el_erbium: 'Эрбий',
+        el_thulium: 'Тулий',
+        el_ytterbium: 'Иттербий',
+        el_lutetium: 'Лютеций',
+        el_hafnium: 'Гафний',
+        el_tantalum: 'Тантал',
+        el_tungsten: 'Вольфрам',
+        el_rhenium: 'Рений',
+        el_osmium: 'Осмий',
+        el_iridium: 'Иридий',
+        el_platinum: 'Платина',
+        el_gold: 'Золото',
+        el_mercury: 'Ртуть',
+        el_thallium: 'Таллий',
+        el_lead: 'Свинец',
+        el_bismuth: 'Висмут',
+        el_polonium: 'Полоний',
+        el_astatine: 'Астат',
+        el_radon: 'Радон',
+        el_francium: 'Франций',
+        el_radium: 'Радий',
+        el_actinium: 'Актиний',
+        el_thorium: 'Торий',
+        el_protactinium: 'Протактиний',
+        el_uranium: 'Уран',
+        el_neptunium: 'Нептуний',
+        el_plutonium: 'Плутоний',
+        el_americium: 'Америций',
+        el_curium: 'Кюрий',
+        el_berkelium: 'Берклий',
+        el_californium: 'Калифорний',
+        el_einsteinium: 'Эйнштейний',
+        el_fermium: 'Фермий',
+        el_mendelevium: 'Менделевий',
+        el_nobelium: 'Нобелий',
+        el_lawrencium: 'Лоуренсий',
+        el_rutherfordium: 'Резерфордий',
+        el_dubnium: 'Дубний',
+        el_seaborgium: 'Сиборгий',
+        el_bohrium: 'Борий',
+        el_hassium: 'Хассий',
+        el_meitnerium: 'Мейтнерий',
+        el_darmstadtium: 'Дармштадтий',
+        el_roentgenium: 'Рентгений',
+        el_copernicium: 'Коперниций',
+        el_nihonium: 'Нихоний',
+        el_flerovium: 'Флеровий',
+        el_moscovium: 'Московий',
+        el_livermorium: 'Ливерморий',
+        el_tennessine: 'Теннессин',
+        el_oganesson: 'Оганесон',
+
+        // Element Clues (all 118)
+        clue_hydrogen: 'Самый лёгкий элемент, питает солнце',
+        clue_helium: 'Наполняет воздушные шары, второй по лёгкости',
+        clue_lithium: 'Используется в аккумуляторах',
+        clue_beryllium: 'Лёгкий металл для авиации',
+        clue_boron: 'Металлоид в стекловолокне',
+        clue_carbon: 'Основа всей органической жизни, образует алмаз',
+        clue_nitrogen: 'Составляет 78% атмосферы',
+        clue_oxygen: 'Необходим для дыхания, 21% воздуха',
+        clue_fluorine: 'Самый реактивный элемент, в зубной пасте',
+        clue_neon: 'Благородный газ в ярких вывесках',
+        clue_sodium: 'Мягкий металл, взрывается в воде',
+        clue_magnesium: 'Горит ярким белым пламенем',
+        clue_aluminum: 'Лёгкий металл в банках и фольге',
+        clue_silicon: 'Полупроводник, основа компьютерных чипов',
+        clue_phosphorus: 'Светится в темноте, в спичках',
+        clue_sulfur: 'Жёлтый элемент, пахнет тухлыми яйцами',
+        clue_chlorine: 'Зелёный газ, очищает воду',
+        clue_argon: 'Благородный газ, наполняет лампочки',
+        clue_potassium: 'Мягкий металл, важен для нервов',
+        clue_calcium: 'Укрепляет кости и зубы',
+        clue_scandium: 'Редкий переходный металл',
+        clue_titanium: 'Прочный лёгкий металл для самолётов',
+        clue_vanadium: 'Укрепляет стальные сплавы',
+        clue_chromium: 'Блестящий металл для покрытия',
+        clue_manganese: 'В стали и батареях',
+        clue_iron: 'Магнитный металл, в крови',
+        clue_cobalt: 'Синий пигмент, в витамине B12',
+        clue_nickel: 'В монетах и нержавеющей стали',
+        clue_copper: 'Красноватый металл, проводит электричество',
+        clue_zinc: 'Оцинковывает сталь, в батареях',
+        clue_gallium: 'Тает в руке (29°C)',
+        clue_germanium: 'Полупроводниковый металлоид',
+        clue_arsenic: 'Ядовитый металлоид',
+        clue_selenium: 'В копирах, важный микроэлемент',
+        clue_bromine: 'Красно-коричневая жидкость при комнатной температуре',
+        clue_krypton: 'Благородный газ, планета Супермена',
+        clue_rubidium: 'Мягкий щелочной металл',
+        clue_strontium: 'Красный цвет фейерверков',
+        clue_yttrium: 'В сверхпроводниках и светодиодах',
+        clue_zirconium: 'Заменитель алмаза в украшениях',
+        clue_niobium: 'Сверхпроводящий металл',
+        clue_molybdenum: 'В высокопрочной стали',
+        clue_technetium: 'Первый синтетический элемент',
+        clue_ruthenium: 'Металл платиновой группы',
+        clue_rhodium: 'Самый дорогой металл, в катализаторах',
+        clue_palladium: 'В каталитических нейтрализаторах',
+        clue_silver: 'Лучший проводник электричества',
+        clue_cadmium: 'Токсичный металл, в батареях',
+        clue_indium: 'В сенсорных экранах и ЖК-дисплеях',
+        clue_tin: 'В бронзе и припое',
+        clue_antimony: 'Огнезащитный металлоид',
+        clue_tellurium: 'Редкий металлоид в солнечных батареях',
+        clue_iodine: 'Фиолетовый пар, антисептик',
+        clue_xenon: 'Благородный газ в автомобильных фарах',
+        clue_cesium: 'Самый реактивный щелочной металл',
+        clue_barium: 'Зелёные фейерверки, в рентгене',
+        clue_lanthanum: 'Первый лантаноид',
+        clue_cerium: 'В кремнях зажигалок',
+        clue_praseodymium: 'Зелёный пигмент стекла',
+        clue_neodymium: 'Самые сильные постоянные магниты',
+        clue_promethium: 'Радиоактивный лантаноид',
+        clue_samarium: 'В сильных магнитах',
+        clue_europium: 'Красный люминофор в телевизорах',
+        clue_gadolinium: 'Контрастное вещество для МРТ',
+        clue_terbium: 'Зелёные люминофоры',
+        clue_dysprosium: 'В мощных магнитах',
+        clue_holmium: 'Сильнейший магнитный момент',
+        clue_erbium: 'Розовый краситель стекла',
+        clue_thulium: 'Редчайший стабильный лантаноид',
+        clue_ytterbium: 'В атомных часах',
+        clue_lutetium: 'Последний лантаноид',
+        clue_hafnium: 'В стержнях управления ядерных реакторов',
+        clue_tantalum: 'В хирургических имплантатах',
+        clue_tungsten: 'Металл с наивысшей температурой плавления',
+        clue_rhenium: 'Один из редчайших элементов',
+        clue_osmium: 'Самый плотный природный элемент',
+        clue_iridium: 'Второй по плотности элемент',
+        clue_platinum: 'Драгоценный металл в катализаторах',
+        clue_gold: 'Самый ковкий элемент, драгоценный металл',
+        clue_mercury: 'Жидкий металл при комнатной температуре',
+        clue_thallium: 'Токсичный металл, крысиный яд',
+        clue_lead: 'Плотный мягкий металл, экранирует радиацию',
+        clue_bismuth: 'В лекарстве Пепто-Бисмол',
+        clue_polonium: 'Высокорадиоактивный, открыт Кюри',
+        clue_astatine: 'Редчайший природный элемент',
+        clue_radon: 'Радиоактивный благородный газ',
+        clue_francium: 'Самый реактивный элемент',
+        clue_radium: 'Светится в темноте, радиоактивный',
+        clue_actinium: 'Первый актиноид',
+        clue_thorium: 'Потенциальное ядерное топливо',
+        clue_protactinium: 'Редкий радиоактивный актиноид',
+        clue_uranium: 'Ядерное топливо и оружие',
+        clue_neptunium: 'Первый трансурановый элемент',
+        clue_plutonium: 'Материал ядерного оружия',
+        clue_americium: 'В пожарных извещателях',
+        clue_curium: 'Назван в честь Марии Кюри',
+        clue_berkelium: 'Назван в честь Беркли',
+        clue_californium: 'Назван в честь Калифорнии',
+        clue_einsteinium: 'Назван в честь Эйнштейна',
+        clue_fermium: 'Назван в честь Ферми',
+        clue_mendelevium: 'Назван в честь Менделеева',
+        clue_nobelium: 'Назван в честь Нобеля',
+        clue_lawrencium: 'Назван в честь Лоуренса',
+        clue_rutherfordium: 'Назван в честь Резерфорда',
+        clue_dubnium: 'Назван в честь Дубны',
+        clue_seaborgium: 'Назван в честь Сиборга',
+        clue_bohrium: 'Назван в честь Бора',
+        clue_hassium: 'Назван в честь Гессена',
+        clue_meitnerium: 'Назван в честь Майтнер',
+        clue_darmstadtium: 'Назван в честь Дармштадта',
+        clue_roentgenium: 'Назван в честь Рентгена',
+        clue_copernicium: 'Назван в честь Коперника',
+        clue_nihonium: 'Первый элемент, открытый в Азии',
+        clue_flerovium: 'Назван в честь Флёрова',
+        clue_moscovium: 'Назван в честь Москвы',
+        clue_livermorium: 'Назван в честь Ливермора',
+        clue_tennessine: 'Назван в честь Теннесси',
+        clue_oganesson: 'Самый тяжёлый известный элемент',
+      },
+      kz: {
+        // Common
+        appTitle: 'CHEM QUEST',
+        metaDescription: 'ChemQuest - оқушыларға арналған ретро химия оқу ойындары',
+        insertCoin: 'БАСТАУ ҮШІН МОНЕТА САЛЫҢЫЗ',
+        enterName: 'АТЫҢЫЗДЫ ЕНГІЗІҢІЗ',
+        start: 'БАСТАУ',
+        back: 'АРТҚА',
+        play: 'ОЙНАУ',
+        playAgain: 'ҚАЙТА ОЙНАУ',
+        leaderboard: 'КӨШБАСШЫЛАР ТАҚТАСЫ',
+        player: 'ОЙЫНШЫ',
+        comingSoon: 'ЖАҚЫНДА!',
+        logout: 'ШЫҒУ',
+        logoutConfirm: 'Шығуға сенімдісіз бе?',
+        unknownScreen: 'ҚАТЕ: Белгісіз экран',
+        finish: 'АЯҚТАУ',
+        next: 'КЕЛЕСІ',
+        continue: 'ЖАЛҒАСТЫРУ',
+        quitTakePrize: 'ЖҮЛДЕНІ АЛУ',
+        youQuit: 'СІЗ ШЫҚТЫҢЫЗ',
+        pointsShort: 'ҰПАЙ',
+        secondsShort: 'с',
+        correctWas: 'Дұрыс жауап:',
+
+        // Hub
+        selectGame: 'ОЙЫН ТАҢДАҢЫЗ',
+        scanwordTitle: 'СКАНВОРД',
+        scanwordDesc: 'Химия жұмбақ - уақытпен жарыс',
+        millionaireTitle: 'МИЛЛИОНЕР',
+        millionaireDesc: 'Химия викторинасы - ұтып ал немесе бәрін жоғалт',
+        blitzTitle: 'ЭЛЕМЕНТТЕР БЛИЦЫ',
+        blitzDesc: 'Элементті ата - уақыт бітпей',
+
+        // Leaderboard
+        rank: 'ОРЫН',
+        name: 'ЕСІМ',
+        score: 'ҰПАЙ',
+        date: 'КҮНІ',
+        noScores: 'ӘЛІ НӘТИЖЕЛЕР ЖОҚ',
+
+        // Scanword
+        level: 'ДЕҢГЕЙ',
+        submitWord: 'СӨЗДІ ТЕКСЕРУ',
+        clue: 'КЕҢЕС',
+        timeRemaining: 'УАҚЫТ',
+        wordsComplete: 'СӨЗДЕР',
+        allWordsComplete: 'БАРЛЫҚ СӨЗДЕР ТОЛТЫРЫЛДЫ!',
+        correct: 'ДҰРЫС!',
+        wrong: 'ҚАТЕ!',
+        timeout: 'УАҚЫТ БІТТІ!',
+        levelComplete: 'ДЕҢГЕЙ АЯҚТАЛДЫ!',
+        nextLevel: 'КЕЛЕСІ ДЕҢГЕЙ',
+        finalScore: 'ЖАЛПЫ ҰПАЙ',
+
+        // Millionaire
+        question: 'СҰРАҚ',
+        usedLifeline: 'КӨМЕК ПАЙДАЛАНЫЛДЫ',
+        gameOver: 'ОЙЫН АЯҚТАЛДЫ',
+        youWin: 'СІЗ ЖЕҢДІҢІЗ!',
+        prizeWon: 'ЖЕҢІС',
+        lifeline5050: '50:50',
+        lifelineHint: 'КЕҢЕС',
+        lifelineRemove: 'БІРІН АЛЫП ТАСТАУ',
+        millionaireIntro: '1,000,000 ұпай жеңу үшін химия бойынша 15 сұраққа жауап беріңіз!',
+        wrongAnswerGameOver: 'Қате жауап = ойын аяқталады',
+        safeLevels: '5 және 10 сұрақтарда қауіпсіз деңгейлер',
+        lifelines: 'КӨМЕКТЕР',
+        remove2Wrong: '2 қате жауапты алып тастау',
+        showExtraClue: 'Қосымша кеңес көрсету',
+        remove1Wrong: '1 қате жауапты алып тастау',
+
+        // Element Blitz
+        difficulty: 'ҚИЫНДЫҚ',
+        easy: 'ОҢАЙ',
+        medium: 'ОРТАША',
+        hard: 'ҚИЫН',
+        round: 'РАУНД',
+        typeAnswer: 'ЖАУАПТЫ ЕНГІЗІҢІЗ',
+        roundComplete: 'РАУНД АЯҚТАЛДЫ!',
+        blitzIntro: 'Раундта 10 элемент - әрқайсысына 30 секунд',
+        elements1to20: 'Элементтер 1-20',
+        symbolToNameOnly: 'Символ → Атау',
+        elements1to50: 'Элементтер 1-50',
+        symbolNameAtomic: 'Символ ↔ Атау<br/>Атомдық нөмір',
+        all118Elements: 'Барлық 118 элемент',
+        allChallengeTypes: 'Барлық тапсырма түрлері',
+        descSymbolToName: 'Элемент атауын енгізіңіз',
+        descNameToSymbol: 'Элемент символын енгізіңіз',
+        descNumberToName: 'Атомдық нөмір бойынша элемент атауын енгізіңіз',
+        descClueToName: 'Элемент атауын енгізіңіз',
+        livesRemaining: 'Қалған өмірлер',
+        ok: 'ЖАРАЙДЫ',
+
+        // Quiz Questions
+        q1: 'Судың химиялық формуласы қандай?',
+        q1_opt0: 'H₂O', q1_opt1: 'CO₂', q1_opt2: 'O₂', q1_opt3: 'NaCl',
+        q1_hint: 'Екі сутегі, бір оттегі',
+        q2: 'Алтынның химиялық символы қандай?',
+        q2_opt0: 'Go', q2_opt1: 'Gd', q2_opt2: 'Au', q2_opt3: 'Ag',
+        q2_hint: 'Латын тілінен "aurum"',
+        q3: '25°C температурадағы таза судың pH қандай?',
+        q3_opt0: '0', q3_opt1: '7', q3_opt2: '14', q3_opt3: '1',
+        q3_hint: 'Бейтарап pH',
+        q4: 'Ас тұзы химиялық тұрғыдан қалай аталады?',
+        q4_opt0: 'Кальций хлориді', q4_opt1: 'Натрий хлориді', q4_opt2: 'Калий хлориді', q4_opt3: 'Магний хлориді',
+        q4_hint: 'Натрий және хлор',
+        q5: 'Ең жеңіл элемент қайсы?',
+        q5_opt0: 'Гелий', q5_opt1: 'Литий', q5_opt2: 'Сутегі', q5_opt3: 'Көміртегі',
+        q5_hint: 'Атомдық нөмірі 1',
+        q6: 'Өсімдіктер ауадан қандай газды сіңіреді?',
+        q6_opt0: 'Оттегі', q6_opt1: 'Азот', q6_opt2: 'Көмірқышқыл газы', q6_opt3: 'Аргон',
+        q6_hint: 'Фотосинтезде қолданылады',
+        q7: 'Темірдің химиялық символы қандай?',
+        q7_opt0: 'Ir', q7_opt1: 'Fe', q7_opt2: 'In', q7_opt3: 'I',
+        q7_hint: 'Латын тілінен "ferrum"',
+        q8: 'Қышқылдардың дәмі қандай?',
+        q8_opt0: 'Тәтті', q8_opt1: 'Ащы', q8_opt2: 'Қышқыл', q8_opt3: 'Тұзды',
+        q8_hint: 'Лимон шырыны сияқты',
+        q9: 'Жер атмосферасында ең көп таралған газ қайсы?',
+        q9_opt0: 'Оттегі', q9_opt1: 'Көмірқышқыл газы', q9_opt2: 'Азот', q9_opt3: 'Аргон',
+        q9_hint: 'Шамамен 78%',
+        q10: 'Көмірқышқыл газының химиялық формуласы қандай?',
+        q10_opt0: 'CO', q10_opt1: 'CO₂', q10_opt2: 'C₂O', q10_opt3: 'O₂',
+        q10_hint: 'Бір көміртегі, екі оттегі',
+        q11: '"O" белгісі бар элемент қайсы?',
+        q11_opt0: 'Осмий', q11_opt1: 'Оттегі', q11_opt2: 'Алтын', q11_opt3: 'Оганесон',
+        q11_hint: 'Тыныс алу үшін қажет',
+        q12: 'Натрийдің химиялық белгісі қандай?',
+        q12_opt0: 'So', q12_opt1: 'Sd', q12_opt2: 'Na', q12_opt3: 'S',
+        q12_hint: 'Латынша "natrium" сөзінен',
+        q13: '100°C температурада судың қандай күйі?',
+        q13_opt0: 'Қатты', q13_opt1: 'Сұйық', q13_opt2: 'Газ тәрізді', q13_opt3: 'Плазма',
+        q13_hint: 'Қайнау нүктесі',
+        q14: 'Жер бетіндегі ең қатты табиғи зат қандай?',
+        q14_opt0: 'Алтын', q14_opt1: 'Темір', q14_opt2: 'Алмаз', q14_opt3: 'Кварц',
+        q14_hint: 'Көміртегінің түрі',
+        q15: 'Құрғақ мұз неден жасалған?',
+        q15_opt0: 'Мұздатылған су', q15_opt1: 'Қатты азот', q15_opt2: 'Қатты көмірқышқыл газы', q15_opt3: 'Қатты оттегі',
+        q15_hint: 'Мұздатылған CO₂',
+        q16: '"C" белгісі бар элемент қайсы?',
+        q16_opt0: 'Кальций', q16_opt1: 'Мыс', q16_opt2: 'Көміртегі', q16_opt3: 'Хлор',
+        q16_hint: 'Барлық органикалық молекулаларда',
+        q17: 'Аммиактың химиялық формуласы қандай?',
+        q17_opt0: 'NH₃', q17_opt1: 'H₂O', q17_opt2: 'CH₄', q17_opt3: 'NO₂',
+        q17_hint: 'Азот пен сутегі',
+        q18: 'Қышқылда лакмус қағазы қандай түске боялады?',
+        q18_opt0: 'Көк', q18_opt1: 'Қызыл', q18_opt2: 'Жасыл', q18_opt3: 'Сары',
+        q18_hint: 'Негіздің қарама-қарсысы',
+        q19: 'Сутегінің атомдық нөмірі қанша?',
+        q19_opt0: '1', q19_opt1: '2', q19_opt2: '3', q19_opt3: '0',
+        q19_hint: 'Бірінші элемент',
+        q20: 'Атмосферада ең көп таралған асыл газ қайсы?',
+        q20_opt0: 'Неон', q20_opt1: 'Гелий', q20_opt2: 'Аргон', q20_opt3: 'Криптон',
+        q20_hint: 'Шамамен 1%',
+        q21: 'Авогадро саны шамамен қанша?',
+        q21_opt0: '6.02 × 10²³', q21_opt1: '3.14 × 10⁸', q21_opt2: '1.60 × 10⁻¹⁹', q21_opt3: '9.81 × 10¹',
+        q21_hint: 'Бір мольдегі бөлшектер саны',
+        q22: 'Электрондарды бөлісуді қамтитын байланыс түрі қандай?',
+        q22_opt0: 'Иондық', q22_opt1: 'Коваленттік', q22_opt2: 'Металдық', q22_opt3: 'Сутектік',
+        q22_hint: 'Бөліседі, бермейді',
+        q23: 'Ең жоғары электртерістігі бар элемент қайсы?',
+        q23_opt0: 'Оттегі', q23_opt1: 'Азот', q23_opt2: 'Фтор', q23_opt3: 'Хлор',
+        q23_hint: 'Электрондарды ең күшті тартады',
+        q24: 'Метанның (CH₄) молекулалық геометриясы қандай?',
+        q24_opt0: 'Сызықтық', q24_opt1: 'Тетраэдрлік', q24_opt2: 'Үшбұрышты жазық', q24_opt3: 'Иілген',
+        q24_hint: 'Төрт бірдей байланыс',
+        q25: 'H₂O₂ құрамындағы оттегінің тотығу дәрежесі қанша?',
+        q25_opt0: '-2', q25_opt1: '-1', q25_opt2: '0', q25_opt3: '+1',
+        q25_hint: 'Пероксид ерекшелігі',
+        q26: 'Периодтық кестені жасаған ғалым кім?',
+        q26_opt0: 'Дальтон', q26_opt1: 'Менделеев', q26_opt2: 'Бор', q26_opt3: 'Резерфорд',
+        q26_hint: 'Орыс химигі',
+        q27: 'Этендегі (C₂H₄) көміртегінің гибридтенуі қандай?',
+        q27_opt0: 'sp', q27_opt1: 'sp²', q27_opt2: 'sp³', q27_opt3: 'sp³d',
+        q27_hint: 'Қос байланыс',
+        q28: 'Сіркенің негізгі қышқылының IUPAC атауы қандай?',
+        q28_opt0: 'Құмырсқа қышқылы', q28_opt1: 'Этан қышқылы', q28_opt2: 'Пропан қышқылы', q28_opt3: 'Бутан қышқылы',
+        q28_hint: 'Екі көміртегі',
+        q29: 'Неонның электронды конфигурациясы қандай?',
+        q29_opt0: '1s² 2s² 2p⁶', q29_opt1: '1s² 2s² 2p⁴', q29_opt2: '1s² 2s² 2p⁵', q29_opt3: '1s² 2s¹',
+        q29_hint: 'Асыл газ, атомдық нөмірі 10',
+        q30: 'Фотосинтез қандай реакция түрі?',
+        q30_opt0: 'Жану', q30_opt1: 'Эндотермиялық', q30_opt2: 'Экзотермиялық', q30_opt3: 'Бейтараптандыру',
+        q30_hint: 'Энергияны сіңіреді',
+        q31: 'Спирттердегі функционалды топ қандай?',
+        q31_opt0: '-COOH', q31_opt1: '-NH₂', q31_opt2: '-OH', q31_opt3: '-CHO',
+        q31_hint: 'Гидроксил тобы',
+        q32: 'Барлық органикалық қосылыстар үшін қажетті элемент қайсы?',
+        q32_opt0: 'Сутегі', q32_opt1: 'Көміртегі', q32_opt2: 'Азот', q32_opt3: 'Оттегі',
+        q32_hint: 'Органикалық химияның негізі',
+        q33: 'Судың (H₂O) молярлық массасы қанша?',
+        q33_opt0: '16 г/моль', q33_opt1: '18 г/моль', q33_opt2: '20 г/моль', q33_opt3: '22 г/моль',
+        q33_hint: '2(1) + 16',
+        q34: 'Қышқыл мен негіз әрекеттескенде не пайда болады?',
+        q34_opt0: 'Тек су', q34_opt1: 'Тек тұз', q34_opt2: 'Тұз және су', q34_opt3: 'Газ',
+        q34_hint: 'Бейтараптандыру өнімдері',
+        q35: 'Атомдық теорияны ұсынған ғалым кім?',
+        q35_opt0: 'Томсон', q35_opt1: 'Дальтон', q35_opt2: 'Резерфорд', q35_opt3: 'Бор',
+        q35_hint: '1800-шы жылдардың басындағы ағылшын химигі',
+        q36: 'Су молекуласының пішіні қандай?',
+        q36_opt0: 'Сызықтық', q36_opt1: 'Иілген', q36_opt2: 'Тетраэдрлік', q36_opt3: 'Үшбұрышты жазық',
+        q36_hint: 'Оттегіде екі жұппен байланыспаған электрон',
+        q37: 'Дигидроген монооксидінің әдеттегі атауы қандай?',
+        q37_opt0: 'Сутегі асқын тотығы', q37_opt1: 'Су', q37_opt2: 'Ауыр су', q37_opt3: 'Аммиак',
+        q37_hint: 'H₂O',
+        q38: 'Металдар қышқылдармен әрекеттескенде қандай газ бөлінеді?',
+        q38_opt0: 'Оттегі', q38_opt1: 'Сутегі', q38_opt2: 'Көмірқышқыл газы', q38_opt3: 'Азот',
+        q38_hint: 'Жанғыш газ',
+        q39: 'Протонның заряды қанша?',
+        q39_opt0: '-1', q39_opt1: '0', q39_opt2: '+1', q39_opt3: '+2',
+        q39_hint: 'Оң заряд',
+        q40: 'Табиғи газдың негізгі құрамдас бөлігі не?',
+        q40_opt0: 'Этан', q40_opt1: 'Пропан', q40_opt2: 'Метан', q40_opt3: 'Бутан',
+        q40_hint: 'CH₄',
+        q41: 'Өздігінен жүретін реакция үшін Гиббс еркін энергиясының өзгерісі қандай?',
+        q41_opt0: 'ΔG > 0', q41_opt1: 'ΔG < 0', q41_opt2: 'ΔG = 0', q41_opt3: 'ΔG = ΔH',
+        q41_hint: 'Өздігінен жүру үшін теріс',
+        q42: 'Бензолдың нүктелік топ симметриясы қандай?',
+        q42_opt0: 'C6v', q42_opt1: 'D6h', q42_opt2: 'D3h', q42_opt3: 'C6h',
+        q42_hint: 'Ароматты қосылыстың ең жоғары симметриясы',
+        q43: 'Бальмер сериясындағы бірінші сызықтың толқын ұзындығы қанша?',
+        q43_opt0: '656 нм', q43_opt1: '486 нм', q43_opt2: '434 нм', q43_opt3: '410 нм',
+        q43_hint: 'Сутегінің қызыл сызығы',
+        q44: 'Натрий хлоридінің кристалдық құрылымы қандай?',
+        q44_opt0: 'Көлемді орталықты текше', q44_opt1: 'Беттік орталықты текше', q44_opt2: 'Қарапайым текше', q44_opt3: 'Алтыбұрышты тығыз орналасқан',
+        q44_hint: 'БОТ құрылымы',
+        q45: 'SN1 реакцияларындағы жылдамдықты анықтайтын кезең қайсы?',
+        q45_opt0: 'Карбокатион түзілуі', q45_opt1: 'Нуклеофил шабуылы', q45_opt2: 'Кететін топтың кетуі', q45_opt3: 'Қайта топтасу',
+        q45_hint: 'Ең баяу кезең аралық қосылыс түзеді',
+        q46: 'Габер процесі нені синтездеу үшін қолданылады?',
+        q46_opt0: 'Күкірт қышқылы', q46_opt1: 'Аммиак', q46_opt2: 'Азот қышқылы', q46_opt3: 'Метанол',
+        q46_hint: 'N₂ + H₂ → NH₃',
+        q47: 'Кристалдық өріс бөліну энергиясының белгісі қандай?',
+        q47_opt0: 'Δₒ', q47_opt1: 'Δₜ', q47_opt2: 'λ', q47_opt3: 'ε',
+        q47_hint: 'Дельта октаэдрлік',
+        q48: 'Орбиталь пішінін сипаттайтын кванттық сан қайсы?',
+        q48_opt0: 'n', q48_opt1: 'l', q48_opt2: 'm', q48_opt3: 's',
+        q48_hint: 'Бұрыштық импульс',
+        q49: 'Байланыс үзілуі кезіндегі энтальпия өзгерісі қандай?',
+        q49_opt0: 'Әрқашан теріс', q49_opt1: 'Әрқашан оң', q49_opt2: 'Кез келген болуы мүмкін', q49_opt3: 'Нөл',
+        q49_hint: 'Эндотермиялық процесс',
+        q50: 'Вюрц реакциясы не үшін қолданылады?',
+        q50_opt0: 'Галогендеу', q50_opt1: 'Алкилгалогенидтерді біріктіру', q50_opt2: 'Күрделі эфир түзу', q50_opt3: 'Нитрлеу',
+        q50_hint: 'C-C байланыстарын түзеді',
+        q51: 'Ферроцендегі электрондар саны қанша?',
+        q51_opt0: '16', q51_opt1: '18', q51_opt2: '20', q51_opt3: '22',
+        q51_hint: '18-электрон ережесі',
+        q52: 'Гендерсон-Хассельбах теңдеуі не үшін қолданылады?',
+        q52_opt0: 'Реакция жылдамдығы', q52_opt1: 'Буферлердің pH-ы', q52_opt2: 'Ұяшық потенциалы', q52_opt3: 'Тепе-теңдік константасы',
+        q52_hint: 'Буфер pH-ын есептеу',
+        q53: 'КОТ құрылымының координациялық саны қанша?',
+        q53_opt0: '6', q53_opt1: '8', q53_opt2: '12', q53_opt3: '4',
+        q53_hint: 'Көлемді орталықты текше',
+        q54: 'Паули алып тастау принципі дегеніміз не?',
+        q54_opt0: 'Электрондар тебіледі', q54_opt1: 'Екі электронның бірдей кванттық сандары болмайды', q54_opt2: 'Электрондар ядро айналасында айналады', q54_opt3: 'Энергия кванталанған',
+        q54_hint: 'Кванттық күйдің бірегейлігі',
+        q55: 'Ортақ ион әсері дегеніміз не?',
+        q55_opt0: 'Ерігіштігінің артуы', q55_opt1: 'Ерігіштігінің кемуі', q55_opt2: 'Өзгеріссіз', q55_opt3: 'Фазалық ауысу',
+        q55_hint: 'Тепе-теңдікті жылжытады',
+        q56: 'Оствальд процесі нені өндіру үшін қолданылады?',
+        q56_opt0: 'Аммиак', q56_opt1: 'Азот қышқылы', q56_opt2: 'Күкірт қышқылы', q56_opt3: 'Тұз қышқылы',
+        q56_hint: 'NH₃ тотығуы',
+        q57: 'ОЭЖТ теориясы нені болжау үшін қолданылады?',
+        q57_opt0: 'Байланыс энергиясы', q57_opt1: 'Молекулалық геометрия', q57_opt2: 'Реакция жылдамдығы', q57_opt3: 'Балқу температурасы',
+        q57_hint: 'Электрон жұптарының тебілуі',
+        q58: 'Рацемиялық қоспа дегеніміз не?',
+        q58_opt0: '50:50 энантиомерлер', q58_opt1: 'Изотоптар қоспасы', q58_opt2: 'Элементтер қоспасы', q58_opt3: 'Қаныққан ерітінді',
+        q58_hint: 'Тең оптикалық изомерлер',
+        q59: 'Лантаноидтық тарылу дегеніміз не?',
+        q59_opt0: 'Атом радиусының кемуі', q59_opt1: 'Атом радиусының өсуі', q59_opt2: 'Ядролық ыдырау', q59_opt3: 'Иондану',
+        q59_hint: 'f-орбитальдарының экрандау әсері',
+        q60: 'Шрёдингер теңдеуі не үшін қолданылады?',
+        q60_opt0: 'Химиялық реакциялар', q60_opt1: 'Толқындық функциялар', q60_opt2: 'Термодинамика', q60_opt3: 'Кинетика',
+        q60_hint: 'Кванттық механика',
+
+        // Elements (all 118)
+        el_hydrogen: 'Сутегі',
+        el_helium: 'Гелий',
+        el_lithium: 'Литий',
+        el_beryllium: 'Бериллий',
+        el_boron: 'Бор',
+        el_carbon: 'Көміртегі',
+        el_nitrogen: 'Азот',
+        el_oxygen: 'Оттегі',
+        el_fluorine: 'Фтор',
+        el_neon: 'Неон',
+        el_sodium: 'Натрий',
+        el_magnesium: 'Магний',
+        el_aluminum: 'Алюминий',
+        el_silicon: 'Кремний',
+        el_phosphorus: 'Фосфор',
+        el_sulfur: 'Күкірт',
+        el_chlorine: 'Хлор',
+        el_argon: 'Аргон',
+        el_potassium: 'Калий',
+        el_calcium: 'Кальций',
+        el_scandium: 'Скандий',
+        el_titanium: 'Титан',
+        el_vanadium: 'Ванадий',
+        el_chromium: 'Хром',
+        el_manganese: 'Марганец',
+        el_iron: 'Темір',
+        el_cobalt: 'Кобальт',
+        el_nickel: 'Никель',
+        el_copper: 'Мыс',
+        el_zinc: 'Мырыш',
+        el_gallium: 'Галлий',
+        el_germanium: 'Германий',
+        el_arsenic: 'Мышьяк',
+        el_selenium: 'Селен',
+        el_bromine: 'Бром',
+        el_krypton: 'Криптон',
+        el_rubidium: 'Рубидий',
+        el_strontium: 'Стронций',
+        el_yttrium: 'Иттрий',
+        el_zirconium: 'Цирконий',
+        el_niobium: 'Ниобий',
+        el_molybdenum: 'Молибден',
+        el_technetium: 'Технеций',
+        el_ruthenium: 'Рутений',
+        el_rhodium: 'Родий',
+        el_palladium: 'Палладий',
+        el_silver: 'Күміс',
+        el_cadmium: 'Кадмий',
+        el_indium: 'Индий',
+        el_tin: 'Қалайы',
+        el_antimony: 'Сурьма',
+        el_tellurium: 'Теллур',
+        el_iodine: 'Йод',
+        el_xenon: 'Ксенон',
+        el_cesium: 'Цезий',
+        el_barium: 'Барий',
+        el_lanthanum: 'Лантан',
+        el_cerium: 'Церий',
+        el_praseodymium: 'Празеодим',
+        el_neodymium: 'Неодим',
+        el_promethium: 'Прометий',
+        el_samarium: 'Самарий',
+        el_europium: 'Европий',
+        el_gadolinium: 'Гадолиний',
+        el_terbium: 'Тербий',
+        el_dysprosium: 'Диспрозий',
+        el_holmium: 'Гольмий',
+        el_erbium: 'Эрбий',
+        el_thulium: 'Тулий',
+        el_ytterbium: 'Иттербий',
+        el_lutetium: 'Лютеций',
+        el_hafnium: 'Гафний',
+        el_tantalum: 'Тантал',
+        el_tungsten: 'Вольфрам',
+        el_rhenium: 'Рений',
+        el_osmium: 'Осмий',
+        el_iridium: 'Иридий',
+        el_platinum: 'Платина',
+        el_gold: 'Алтын',
+        el_mercury: 'Сынап',
+        el_thallium: 'Таллий',
+        el_lead: 'Қорғасын',
+        el_bismuth: 'Висмут',
+        el_polonium: 'Полоний',
+        el_astatine: 'Астат',
+        el_radon: 'Радон',
+        el_francium: 'Франций',
+        el_radium: 'Радий',
+        el_actinium: 'Актиний',
+        el_thorium: 'Торий',
+        el_protactinium: 'Протактиний',
+        el_uranium: 'Уран',
+        el_neptunium: 'Нептуний',
+        el_plutonium: 'Плутоний',
+        el_americium: 'Америций',
+        el_curium: 'Кюрий',
+        el_berkelium: 'Берклий',
+        el_californium: 'Калифорний',
+        el_einsteinium: 'Эйнштейний',
+        el_fermium: 'Фермий',
+        el_mendelevium: 'Менделевий',
+        el_nobelium: 'Нобелий',
+        el_lawrencium: 'Лоуренсий',
+        el_rutherfordium: 'Резерфордий',
+        el_dubnium: 'Дубний',
+        el_seaborgium: 'Сиборгий',
+        el_bohrium: 'Борий',
+        el_hassium: 'Хассий',
+        el_meitnerium: 'Мейтнерий',
+        el_darmstadtium: 'Дармштадтий',
+        el_roentgenium: 'Рентгений',
+        el_copernicium: 'Коперниций',
+        el_nihonium: 'Нихоний',
+        el_flerovium: 'Флеровий',
+        el_moscovium: 'Московий',
+        el_livermorium: 'Ливерморий',
+        el_tennessine: 'Теннессин',
+        el_oganesson: 'Оганесон',
+
+        // Element Clues (all 118)
+        clue_hydrogen: 'Ең жеңіл элемент, күнді қуаттандырады',
+        clue_helium: 'Шарларды қалықтатады, екінші жеңіл',
+        clue_lithium: 'Қайта зарядталатын батареяларда қолданылады',
+        clue_beryllium: 'Авиацияда қолданылатын жеңіл металл',
+        clue_boron: 'Шыныталшықтағы металлоид',
+        clue_carbon: 'Барлық органикалық өмірдің негізі, алмаз түзеді',
+        clue_nitrogen: 'Атмосфераның 78% құрайды',
+        clue_oxygen: 'Тыныс алу үшін қажет, ауаның 21%',
+        clue_fluorine: 'Ең белсенді элемент, тіс пастасында',
+        clue_neon: 'Жарық белгілердегі асыл газ',
+        clue_sodium: 'Жұмсақ металл, суда жарылады',
+        clue_magnesium: 'Жарық ақ жалынмен жанады',
+        clue_aluminum: 'Банкалар мен фольгадағы жеңіл металл',
+        clue_silicon: 'Жартылай өткізгіш, компьютер чиптерінің негізі',
+        clue_phosphorus: 'Қараңғыда жарқырайды, сіріңкеде',
+        clue_sulfur: 'Сары элемент, шірік жұмыртқа иісі',
+        clue_chlorine: 'Жасыл газ, суды тазалау үшін',
+        clue_argon: 'Шамдарды толтыратын асыл газ',
+        clue_potassium: 'Жұмсақ металл, жүйкелерге маңызды',
+        clue_calcium: 'Сүйектер мен тістерді нығайтады',
+        clue_scandium: 'Сирек көшпелі металл',
+        clue_titanium: 'Ұшақтарға арналған берік жеңіл металл',
+        clue_vanadium: 'Болат қорытпаларын нығайтады',
+        clue_chromium: 'Жылтыр металл жабын үшін',
+        clue_manganese: 'Болатта және батареяларда',
+        clue_iron: 'Магнитті металл, қанда',
+        clue_cobalt: 'Көк пигмент, В12 витаминінде',
+        clue_nickel: 'Монеталарда және тот баспайтын болатта',
+        clue_copper: 'Қызғылт металл, электр өткізеді',
+        clue_zinc: 'Болатты мырыштайды, батареяларда',
+        clue_gallium: 'Қолыңызда балқиды (29°C)',
+        clue_germanium: 'Жартылай өткізгіш металлоид',
+        clue_arsenic: 'Улы металлоид',
+        clue_selenium: 'Көшірмелеу машиналарында, маңызды микроэлемент',
+        clue_bromine: 'Қызыл-қоңыр сұйықтық бөлме температурасында',
+        clue_krypton: 'Асыл газ, Супермен планетасы',
+        clue_rubidium: 'Жұмсақ сілтілі металл',
+        clue_strontium: 'Қызыл отшашу түсі',
+        clue_yttrium: 'Асқын өткізгіштерде және LED-де',
+        clue_zirconium: 'Зергерлік бұйымдардағы алмаз алмастырғышы',
+        clue_niobium: 'Асқын өткізгіш металл',
+        clue_molybdenum: 'Жоғары берік болатта',
+        clue_technetium: 'Бірінші синтетикалық элемент',
+        clue_ruthenium: 'Платина тобының металлы',
+        clue_rhodium: 'Ең қымбат металл, катализаторларда',
+        clue_palladium: 'Каталитикалық түрлендіргіштерде',
+        clue_silver: 'Электрдің ең жақсы өткізгіші',
+        clue_cadmium: 'Улы металл, батареяларда',
+        clue_indium: 'Сенсорлық экрандарда және LCD-де',
+        clue_tin: 'Қоладағы және дәнекерде',
+        clue_antimony: 'Өртке төзімді металлоид',
+        clue_tellurium: 'Күн батареяларындағы сирек металлоид',
+        clue_iodine: 'Күлгін бу, антисептик',
+        clue_xenon: 'Автомобиль фараларындағы асыл газ',
+        clue_cesium: 'Ең белсенді сілтілі металл',
+        clue_barium: 'Жасыл отшашу, рентгенде',
+        clue_lanthanum: 'Бірінші лантаноид',
+        clue_cerium: 'Шақпақтарда',
+        clue_praseodymium: 'Жасыл шыны пигменті',
+        clue_neodymium: 'Ең күшті тұрақты магниттер',
+        clue_promethium: 'Радиоактивті лантаноид',
+        clue_samarium: 'Күшті магниттерде',
+        clue_europium: 'Теледидарлардағы қызыл люминофор',
+        clue_gadolinium: 'МРТ контраст заты',
+        clue_terbium: 'Жасыл люминофорлар',
+        clue_dysprosium: 'Жоғары қуатты магниттерде',
+        clue_holmium: 'Ең күшті магниттік момент',
+        clue_erbium: 'Қызғылт шыны бояғышы',
+        clue_thulium: 'Ең сирек тұрақты лантаноид',
+        clue_ytterbium: 'Атомдық сағаттарда',
+        clue_lutetium: 'Соңғы лантаноид',
+        clue_hafnium: 'Ядролық реактор басқару өзектерінде',
+        clue_tantalum: 'Хирургиялық имплантаттарда',
+        clue_tungsten: 'Ең жоғары балқу температурасы бар металл',
+        clue_rhenium: 'Ең сирек элементтердің бірі',
+        clue_osmium: 'Ең тығыз табиғи элемент',
+        clue_iridium: 'Тығыздығы бойынша екінші элемент',
+        clue_platinum: 'Катализаторлардағы асыл металл',
+        clue_gold: 'Ең соғылғыш элемент, асыл металл',
+        clue_mercury: 'Бөлме температурасында сұйық металл',
+        clue_thallium: 'Улы металл, егеуқұйрық уы',
+        clue_lead: 'Тығыз жұмсақ металл, радиацияны экрандайды',
+        clue_bismuth: 'Пепто-Бисмол дәрісінде',
+        clue_polonium: 'Жоғары радиоактивті, Кюри ашқан',
+        clue_astatine: 'Ең сирек табиғи элемент',
+        clue_radon: 'Радиоактивті асыл газ',
+        clue_francium: 'Ең белсенді элемент',
+        clue_radium: 'Қараңғыда жарқырайды, радиоактивті',
+        clue_actinium: 'Бірінші актиноид',
+        clue_thorium: 'Әлеуетті ядролық отын',
+        clue_protactinium: 'Сирек радиоактивті актиноид',
+        clue_uranium: 'Ядролық отын және қару',
+        clue_neptunium: 'Бірінші трансуран элементі',
+        clue_plutonium: 'Ядролық қару материалы',
+        clue_americium: 'Өрт дабылдарында',
+        clue_curium: 'Мари Кюри атымен аталған',
+        clue_berkelium: 'Беркли атымен аталған',
+        clue_californium: 'Калифорния атымен аталған',
+        clue_einsteinium: 'Эйнштейн атымен аталған',
+        clue_fermium: 'Ферми атымен аталған',
+        clue_mendelevium: 'Менделеев атымен аталған',
+        clue_nobelium: 'Нобель атымен аталған',
+        clue_lawrencium: 'Лоуренс атымен аталған',
+        clue_rutherfordium: 'Резерфорд атымен аталған',
+        clue_dubnium: 'Дубна атымен аталған',
+        clue_seaborgium: 'Сиборг атымен аталған',
+        clue_bohrium: 'Бор атымен аталған',
+        clue_hassium: 'Гессен атымен аталған',
+        clue_meitnerium: 'Майтнер атымен аталған',
+        clue_darmstadtium: 'Дармштадт атымен аталған',
+        clue_roentgenium: 'Рентген атымен аталған',
+        clue_copernicium: 'Коперник атымен аталған',
+        clue_nihonium: 'Азияда ашылған бірінші элемент',
+        clue_flerovium: 'Флёров атымен аталған',
+        clue_moscovium: 'Мәскеу атымен аталған',
+        clue_livermorium: 'Ливермор атымен аталған',
+        clue_tennessine: 'Теннесси атымен аталған',
+        clue_oganesson: 'Ең ауыр белгілі элемент',
+      }
+    };
+
+    // Translation helper function
+    function t(key) {
+      return T[LANG][key] || T['en'][key] || key;
+    }
+
+    function applyLanguageToDocument() {
+      const htmlLang = LANG === 'kz' ? 'kk' : LANG;
+      document.documentElement.lang = htmlLang;
+      document.title = t('appTitle');
+
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute('content', t('metaDescription'));
+    }
+
+    function setLanguage(lang) {
+      const next = normalizeLang(lang);
+      if (!SUPPORTED_LANGS.includes(next)) return;
+      LANG = next;
+      try { localStorage.setItem('cq_language', LANG); } catch (_) {}
+      applyLanguageToDocument();
+    }
+
+    applyLanguageToDocument();
+
+    // Get translated element name
+    function getElementName(element) {
+      // Convert "Hydrogen" to "el_hydrogen" key
+      const key = 'el_' + element.name.toLowerCase();
+      return t(key);
+    }
+
+    // Get translated element clue
+    function getElementClue(element) {
+      // Convert "Hydrogen" to "clue_hydrogen" key
+      const key = 'clue_' + element.name.toLowerCase();
+      return t(key);
+    }
+
+    // ===== LOCALSTORAGE HELPERS =====
+    const STORAGE_KEYS = {
+      USERNAME: 'cq_username',
+      SCANWORD_SCORES: 'cq_scanword_scores',
+      MILLIONAIRE_SCORES: 'cq_millionaire_scores',
+      BLITZ_SCORES: 'cq_blitz_scores',
+    };
+
+    // Get username
+    function getUsername() {
+      try {
+        return localStorage.getItem(STORAGE_KEYS.USERNAME) || '';
+      } catch (e) {
+        console.error('localStorage error:', e);
+        return '';
+      }
+    }
+
+    // Set username
+    function setUsername(name) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.USERNAME, name);
+      } catch (e) {
+        console.error('localStorage error:', e);
+      }
+    }
+
+    // Get scores for a game
+    function getScores(gameKey) {
+      try {
+        const data = localStorage.getItem(gameKey);
+        if (!data) return [];
+        return JSON.parse(data);
+      } catch (e) {
+        console.error('Error loading scores:', e);
+        return [];
+      }
+    }
+
+    // Save score for a game (maintains top 10, sorted)
+    function saveScore(gameKey, score) {
+      try {
+        const username = getUsername();
+        const scores = getScores(gameKey);
+
+        const newScore = {
+          name: username,
+          score: score,
+          date: new Date().toISOString().split('T')[0] // YYYY-MM-DD
+        };
+
+        scores.push(newScore);
+        scores.sort((a, b) => b.score - a.score); // Descending
+        const top10 = scores.slice(0, 10);
+
+        localStorage.setItem(gameKey, JSON.stringify(top10));
+        return true;
+      } catch (e) {
+        console.error('Error saving score:', e);
+        return false;
+      }
+    }
+
+    // ===== SOUND SYSTEM (Web Audio API) =====
+    let audioContext = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioContext) {
+        try {
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        } catch (e) {
+          console.error('Web Audio API not supported:', e);
+          soundEnabled = false;
+        }
+      }
+    }
+
+    // Play a simple beep
+    function playBeep(frequency = 440, duration = 100, type = 'square') {
+      if (!soundEnabled || !audioContext) return;
+
+      try {
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+
+        oscillator.frequency.value = frequency;
+        oscillator.type = type;
+
+        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration / 1000);
+
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + duration / 1000);
+      } catch (e) {
+        console.error('Sound error:', e);
+      }
+    }
+
+    // Specific sound effects
+    const SOUNDS = {
+      click: () => playBeep(220, 50),
+      correct: () => {
+        playBeep(523, 100);
+        setTimeout(() => playBeep(659, 150), 100);
+      },
+      wrong: () => {
+        playBeep(200, 100);
+        setTimeout(() => playBeep(150, 150), 100);
+      },
+      warning: () => playBeep(800, 200),
+    };
+
+    // ===== TOAST NOTIFICATION SYSTEM =====
+    function showToast(message, duration = 2000) {
+      // Remove existing toast if any
+      const existing = document.querySelector('.toast');
+      if (existing) existing.remove();
+
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.animation = 'toast-slide 0.3s ease-out reverse';
+        setTimeout(() => toast.remove(), 300);
+      }, duration);
+    }
+
+    // ===== MODAL SYSTEM =====
+    function showModal(content) {
+      const overlay = document.createElement('div');
+      overlay.className = 'modal-overlay';
+
+      const modal = document.createElement('div');
+      modal.className = 'modal';
+      modal.innerHTML = content;
+
+      overlay.appendChild(modal);
+      document.body.appendChild(overlay);
+
+      return overlay;
+    }
+
+    function closeModal(overlay) {
+      if (overlay && overlay.parentNode) {
+        overlay.remove();
+      }
+    }
+
+    // ===== SCREEN ROUTER =====
+    const SCREENS = {
+      NAME_ENTRY: 'name_entry',
+      HUB: 'hub',
+      LEADERBOARD: 'leaderboard',
+      SCANWORD_GAME: 'scanword_game',
+      SCANWORD_COMPLETE: 'scanword_complete',
+      MILLIONAIRE_INTRO: 'millionaire_intro',
+      MILLIONAIRE_GAME: 'millionaire_game',
+      MILLIONAIRE_END: 'millionaire_end',
+      BLITZ_SELECT: 'blitz_select',
+      BLITZ_GAME: 'blitz_game',
+      BLITZ_END: 'blitz_end',
+    };
+
+    let currentScreen = SCREENS.NAME_ENTRY;
+    let gameState = {}; // Holds current game session data
+
+    // Navigate to a new screen
+    function navigate(screen, params = {}) {
+      currentScreen = screen;
+      gameState = { ...gameState, ...params };
+      renderScreen(screen, params);
+      initAudio(); // Initialize audio on first user interaction
+      window.scrollTo(0, 0); // Scroll to top on navigation
+    }
+
+    // Main render dispatcher
+    function renderScreen(screen, params) {
+      const app = document.getElementById('app');
+
+      switch (screen) {
+        case SCREENS.NAME_ENTRY:
+          renderNameEntry(app);
+          break;
+        case SCREENS.HUB:
+          renderHub(app);
+          break;
+        case SCREENS.LEADERBOARD:
+          renderLeaderboard(app);
+          break;
+        case SCREENS.SCANWORD_GAME:
+          renderScanwordGame(app, params);
+          break;
+        case SCREENS.SCANWORD_COMPLETE:
+          renderScanwordComplete(app, params);
+          break;
+        case SCREENS.MILLIONAIRE_INTRO:
+          renderMillionaireIntro(app);
+          break;
+        case SCREENS.MILLIONAIRE_GAME:
+          renderMillionaireGame(app, params);
+          break;
+        case SCREENS.MILLIONAIRE_END:
+          renderMillionaireEnd(app, params);
+          break;
+        case SCREENS.BLITZ_SELECT:
+          renderBlitzSelect(app);
+          break;
+        case SCREENS.BLITZ_GAME:
+          renderBlitzGame(app, params);
+          break;
+        case SCREENS.BLITZ_END:
+          renderBlitzEnd(app, params);
+          break;
+        default:
+          app.innerHTML = `<h1>${t('unknownScreen')}</h1>`;
+      }
+    }
+
+    // ===== GAME DATA: ELEMENT BLITZ =====
+    const ELEMENTS = [
+      { number: 1, symbol: 'H', name: 'Hydrogen' },
+      { number: 2, symbol: 'He', name: 'Helium' },
+      { number: 3, symbol: 'Li', name: 'Lithium' },
+      { number: 4, symbol: 'Be', name: 'Beryllium' },
+      { number: 5, symbol: 'B', name: 'Boron' },
+      { number: 6, symbol: 'C', name: 'Carbon' },
+      { number: 7, symbol: 'N', name: 'Nitrogen' },
+      { number: 8, symbol: 'O', name: 'Oxygen' },
+      { number: 9, symbol: 'F', name: 'Fluorine' },
+      { number: 10, symbol: 'Ne', name: 'Neon' },
+      { number: 11, symbol: 'Na', name: 'Sodium' },
+      { number: 12, symbol: 'Mg', name: 'Magnesium' },
+      { number: 13, symbol: 'Al', name: 'Aluminum' },
+      { number: 14, symbol: 'Si', name: 'Silicon' },
+      { number: 15, symbol: 'P', name: 'Phosphorus' },
+      { number: 16, symbol: 'S', name: 'Sulfur' },
+      { number: 17, symbol: 'Cl', name: 'Chlorine' },
+      { number: 18, symbol: 'Ar', name: 'Argon' },
+      { number: 19, symbol: 'K', name: 'Potassium' },
+      { number: 20, symbol: 'Ca', name: 'Calcium' },
+      { number: 21, symbol: 'Sc', name: 'Scandium' },
+      { number: 22, symbol: 'Ti', name: 'Titanium' },
+      { number: 23, symbol: 'V', name: 'Vanadium' },
+      { number: 24, symbol: 'Cr', name: 'Chromium' },
+      { number: 25, symbol: 'Mn', name: 'Manganese' },
+      { number: 26, symbol: 'Fe', name: 'Iron' },
+      { number: 27, symbol: 'Co', name: 'Cobalt' },
+      { number: 28, symbol: 'Ni', name: 'Nickel' },
+      { number: 29, symbol: 'Cu', name: 'Copper' },
+      { number: 30, symbol: 'Zn', name: 'Zinc' },
+      { number: 31, symbol: 'Ga', name: 'Gallium' },
+      { number: 32, symbol: 'Ge', name: 'Germanium' },
+      { number: 33, symbol: 'As', name: 'Arsenic' },
+      { number: 34, symbol: 'Se', name: 'Selenium' },
+      { number: 35, symbol: 'Br', name: 'Bromine' },
+      { number: 36, symbol: 'Kr', name: 'Krypton' },
+      { number: 37, symbol: 'Rb', name: 'Rubidium' },
+      { number: 38, symbol: 'Sr', name: 'Strontium' },
+      { number: 39, symbol: 'Y', name: 'Yttrium' },
+      { number: 40, symbol: 'Zr', name: 'Zirconium' },
+      { number: 41, symbol: 'Nb', name: 'Niobium' },
+      { number: 42, symbol: 'Mo', name: 'Molybdenum' },
+      { number: 43, symbol: 'Tc', name: 'Technetium' },
+      { number: 44, symbol: 'Ru', name: 'Ruthenium' },
+      { number: 45, symbol: 'Rh', name: 'Rhodium' },
+      { number: 46, symbol: 'Pd', name: 'Palladium' },
+      { number: 47, symbol: 'Ag', name: 'Silver' },
+      { number: 48, symbol: 'Cd', name: 'Cadmium' },
+      { number: 49, symbol: 'In', name: 'Indium' },
+      { number: 50, symbol: 'Sn', name: 'Tin' },
+      { number: 51, symbol: 'Sb', name: 'Antimony' },
+      { number: 52, symbol: 'Te', name: 'Tellurium' },
+      { number: 53, symbol: 'I', name: 'Iodine' },
+      { number: 54, symbol: 'Xe', name: 'Xenon' },
+      { number: 55, symbol: 'Cs', name: 'Cesium' },
+      { number: 56, symbol: 'Ba', name: 'Barium' },
+      { number: 57, symbol: 'La', name: 'Lanthanum' },
+      { number: 58, symbol: 'Ce', name: 'Cerium' },
+      { number: 59, symbol: 'Pr', name: 'Praseodymium' },
+      { number: 60, symbol: 'Nd', name: 'Neodymium' },
+      { number: 61, symbol: 'Pm', name: 'Promethium' },
+      { number: 62, symbol: 'Sm', name: 'Samarium' },
+      { number: 63, symbol: 'Eu', name: 'Europium' },
+      { number: 64, symbol: 'Gd', name: 'Gadolinium' },
+      { number: 65, symbol: 'Tb', name: 'Terbium' },
+      { number: 66, symbol: 'Dy', name: 'Dysprosium' },
+      { number: 67, symbol: 'Ho', name: 'Holmium' },
+      { number: 68, symbol: 'Er', name: 'Erbium' },
+      { number: 69, symbol: 'Tm', name: 'Thulium' },
+      { number: 70, symbol: 'Yb', name: 'Ytterbium' },
+      { number: 71, symbol: 'Lu', name: 'Lutetium' },
+      { number: 72, symbol: 'Hf', name: 'Hafnium' },
+      { number: 73, symbol: 'Ta', name: 'Tantalum' },
+      { number: 74, symbol: 'W', name: 'Tungsten' },
+      { number: 75, symbol: 'Re', name: 'Rhenium' },
+      { number: 76, symbol: 'Os', name: 'Osmium' },
+      { number: 77, symbol: 'Ir', name: 'Iridium' },
+      { number: 78, symbol: 'Pt', name: 'Platinum' },
+      { number: 79, symbol: 'Au', name: 'Gold' },
+      { number: 80, symbol: 'Hg', name: 'Mercury' },
+      { number: 81, symbol: 'Tl', name: 'Thallium' },
+      { number: 82, symbol: 'Pb', name: 'Lead' },
+      { number: 83, symbol: 'Bi', name: 'Bismuth' },
+      { number: 84, symbol: 'Po', name: 'Polonium' },
+      { number: 85, symbol: 'At', name: 'Astatine' },
+      { number: 86, symbol: 'Rn', name: 'Radon' },
+      { number: 87, symbol: 'Fr', name: 'Francium' },
+      { number: 88, symbol: 'Ra', name: 'Radium' },
+      { number: 89, symbol: 'Ac', name: 'Actinium' },
+      { number: 90, symbol: 'Th', name: 'Thorium' },
+      { number: 91, symbol: 'Pa', name: 'Protactinium' },
+      { number: 92, symbol: 'U', name: 'Uranium' },
+      { number: 93, symbol: 'Np', name: 'Neptunium' },
+      { number: 94, symbol: 'Pu', name: 'Plutonium' },
+      { number: 95, symbol: 'Am', name: 'Americium' },
+      { number: 96, symbol: 'Cm', name: 'Curium' },
+      { number: 97, symbol: 'Bk', name: 'Berkelium' },
+      { number: 98, symbol: 'Cf', name: 'Californium' },
+      { number: 99, symbol: 'Es', name: 'Einsteinium' },
+      { number: 100, symbol: 'Fm', name: 'Fermium' },
+      { number: 101, symbol: 'Md', name: 'Mendelevium' },
+      { number: 102, symbol: 'No', name: 'Nobelium' },
+      { number: 103, symbol: 'Lr', name: 'Lawrencium' },
+      { number: 104, symbol: 'Rf', name: 'Rutherfordium' },
+      { number: 105, symbol: 'Db', name: 'Dubnium' },
+      { number: 106, symbol: 'Sg', name: 'Seaborgium' },
+      { number: 107, symbol: 'Bh', name: 'Bohrium' },
+      { number: 108, symbol: 'Hs', name: 'Hassium' },
+      { number: 109, symbol: 'Mt', name: 'Meitnerium' },
+      { number: 110, symbol: 'Ds', name: 'Darmstadtium' },
+      { number: 111, symbol: 'Rg', name: 'Roentgenium' },
+      { number: 112, symbol: 'Cn', name: 'Copernicium' },
+      { number: 113, symbol: 'Nh', name: 'Nihonium' },
+      { number: 114, symbol: 'Fl', name: 'Flerovium' },
+      { number: 115, symbol: 'Mc', name: 'Moscovium' },
+      { number: 116, symbol: 'Lv', name: 'Livermorium' },
+      { number: 117, symbol: 'Ts', name: 'Tennessine' },
+      { number: 118, symbol: 'Og', name: 'Oganesson' },
+    ];
+
+    // ===== GAME DATA: MILLIONAIRE =====
+    const PRIZE_LADDER = [
+      { points: 100, safe: false },
+      { points: 200, safe: false },
+      { points: 300, safe: false },
+      { points: 500, safe: false },
+      { points: 1000, safe: true },
+      { points: 2000, safe: false },
+      { points: 4000, safe: false },
+      { points: 8000, safe: false },
+      { points: 16000, safe: false },
+      { points: 32000, safe: true },
+      { points: 64000, safe: false },
+      { points: 125000, safe: false },
+      { points: 250000, safe: false },
+      { points: 500000, safe: false },
+      { points: 1000000, safe: false },
+    ];
+
+    const MILLIONAIRE_QUESTIONS = [
+      { difficulty: 'easy', q: 'q1', correct: 0 },
+      { difficulty: 'easy', q: 'q2', correct: 2 },
+      { difficulty: 'easy', q: 'q3', correct: 1 },
+      { difficulty: 'easy', q: 'q4', correct: 1 },
+      { difficulty: 'easy', q: 'q5', correct: 2 },
+      { difficulty: 'easy', q: 'q6', correct: 2 },
+      { difficulty: 'easy', q: 'q7', correct: 1 },
+      { difficulty: 'easy', q: 'q8', correct: 2 },
+      { difficulty: 'easy', q: 'q9', correct: 2 },
+      { difficulty: 'easy', q: 'q10', correct: 1 },
+      { difficulty: 'easy', q: 'q11', correct: 1 },
+      { difficulty: 'easy', q: 'q12', correct: 2 },
+      { difficulty: 'easy', q: 'q13', correct: 2 },
+      { difficulty: 'easy', q: 'q14', correct: 2 },
+      { difficulty: 'easy', q: 'q15', correct: 2 },
+      { difficulty: 'easy', q: 'q16', correct: 2 },
+      { difficulty: 'easy', q: 'q17', correct: 0 },
+      { difficulty: 'easy', q: 'q18', correct: 1 },
+      { difficulty: 'easy', q: 'q19', correct: 0 },
+      { difficulty: 'easy', q: 'q20', correct: 2 },
+      { difficulty: 'medium', q: 'q21', correct: 0 },
+      { difficulty: 'medium', q: 'q22', correct: 1 },
+      { difficulty: 'medium', q: 'q23', correct: 2 },
+      { difficulty: 'medium', q: 'q24', correct: 1 },
+      { difficulty: 'medium', q: 'q25', correct: 1 },
+      { difficulty: 'medium', q: 'q26', correct: 1 },
+      { difficulty: 'medium', q: 'q27', correct: 1 },
+      { difficulty: 'medium', q: 'q28', correct: 1 },
+      { difficulty: 'medium', q: 'q29', correct: 0 },
+      { difficulty: 'medium', q: 'q30', correct: 1 },
+      { difficulty: 'medium', q: 'q31', correct: 2 },
+      { difficulty: 'medium', q: 'q32', correct: 1 },
+      { difficulty: 'medium', q: 'q33', correct: 1 },
+      { difficulty: 'medium', q: 'q34', correct: 2 },
+      { difficulty: 'medium', q: 'q35', correct: 1 },
+      { difficulty: 'medium', q: 'q36', correct: 1 },
+      { difficulty: 'medium', q: 'q37', correct: 1 },
+      { difficulty: 'medium', q: 'q38', correct: 1 },
+      { difficulty: 'medium', q: 'q39', correct: 2 },
+      { difficulty: 'medium', q: 'q40', correct: 2 },
+      { difficulty: 'hard', q: 'q41', correct: 1 },
+      { difficulty: 'hard', q: 'q42', correct: 1 },
+      { difficulty: 'hard', q: 'q43', correct: 0 },
+      { difficulty: 'hard', q: 'q44', correct: 1 },
+      { difficulty: 'hard', q: 'q45', correct: 0 },
+      { difficulty: 'hard', q: 'q46', correct: 1 },
+      { difficulty: 'hard', q: 'q47', correct: 0 },
+      { difficulty: 'hard', q: 'q48', correct: 1 },
+      { difficulty: 'hard', q: 'q49', correct: 1 },
+      { difficulty: 'hard', q: 'q50', correct: 1 },
+      { difficulty: 'hard', q: 'q51', correct: 1 },
+      { difficulty: 'hard', q: 'q52', correct: 1 },
+      { difficulty: 'hard', q: 'q53', correct: 1 },
+      { difficulty: 'hard', q: 'q54', correct: 1 },
+      { difficulty: 'hard', q: 'q55', correct: 1 },
+      { difficulty: 'hard', q: 'q56', correct: 1 },
+      { difficulty: 'hard', q: 'q57', correct: 1 },
+      { difficulty: 'hard', q: 'q58', correct: 0 },
+      { difficulty: 'hard', q: 'q59', correct: 0 },
+      { difficulty: 'hard', q: 'q60', correct: 1 },
+    
+    ];
+
+    // ===== GAME DATA: SCANWORD =====
+
+    // Get crossword levels for current language
+    function getCrosswordLevels() {
+      const data = {
+        en: CROSSWORD_LEVELS_EN,
+        ru: CROSSWORD_LEVELS_RU,
+        kz: CROSSWORD_LEVELS_KZ
+      };
+      return data[LANG] || data['en'];
+    }
+
+    const CROSSWORD_LEVELS_EN = [
+      // Level 1 - Easy
+      {
+        level: 1,
+        grid: [
+          ['G', 'O', 'L', 'D', '#'],
+          ['#', '#', '#', '#', '#'],
+          ['I', 'R', 'O', 'N', '#'],
+          ['#', '#', '#', '#', '#'],
+          ['A', 'C', 'I', 'D', '#'],
+        ],
+        words: [
+          { word: 'GOLD', clue: 'Chemical symbol Au, precious yellow metal', direction: 'across', row: 0, col: 0 },
+          { word: 'IRON', clue: 'Symbol Fe, magnetic element in blood', direction: 'across', row: 2, col: 0 },
+          { word: 'ACID', clue: 'Solution with pH less than 7', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Level 2
+      {
+        level: 2,
+        grid: [
+          ['B', 'A', 'S', 'E', '#', '#'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['S', 'A', 'L', 'T', '#', '#'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['A', 'T', 'O', 'M', '#', '#'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['M', 'O', 'L', 'E', '#', '#'],
+        ],
+        words: [
+          { word: 'BASE', clue: 'Solution with pH greater than 7', direction: 'across', row: 0, col: 0 },
+          { word: 'SALT', clue: 'Ionic compound from acid-base reaction', direction: 'across', row: 2, col: 0 },
+          { word: 'ATOM', clue: 'Smallest unit of an element', direction: 'across', row: 4, col: 0 },
+          { word: 'MOLE', clue: 'Unit for amount of substance, 6.02 × 10²³', direction: 'across', row: 6, col: 0 },
+        ]
+      },
+      // Level 3
+      {
+        level: 3,
+        grid: [
+          ['W', 'A', 'T', 'E', 'R', '#'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['O', 'X', 'I', 'D', 'E', '#'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['N', 'O', 'B', 'L', 'E', '#'],
+        ],
+        words: [
+          { word: 'WATER', clue: 'H₂O, essential for life', direction: 'across', row: 0, col: 0 },
+          { word: 'OXIDE', clue: 'Compound of oxygen with another element', direction: 'across', row: 2, col: 0 },
+          { word: 'NOBLE', clue: 'Unreactive gas group (He, Ne, Ar)', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Level 4
+      {
+        level: 4,
+        grid: [
+          ['P', 'R', 'O', 'T', 'O', 'N'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['I', 'O', 'N', '#', '#', '#'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['E', 'L', 'E', 'C', 'T', 'R', 'O', 'N'],
+        ],
+        words: [
+          { word: 'PROTON', clue: 'Positively charged particle in nucleus', direction: 'across', row: 0, col: 0 },
+          { word: 'ION', clue: 'Atom with electric charge', direction: 'across', row: 2, col: 0 },
+          { word: 'ELECTRON', clue: 'Negatively charged particle orbiting nucleus', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Level 5 - Medium difficulty
+      {
+        level: 5,
+        grid: [
+          ['N', 'E', 'U', 'T', 'R', 'O', 'N'],
+          ['#', '#', '#', '#', '#', '#', '#'],
+          ['I', 'S', 'O', 'T', 'O', 'P', 'E'],
+          ['#', '#', '#', '#', '#', '#', '#'],
+          ['C', 'A', 'T', 'I', 'O', 'N', '#'],
+        ],
+        words: [
+          { word: 'NEUTRON', clue: 'Neutral particle in atomic nucleus', direction: 'across', row: 0, col: 0 },
+          { word: 'ISOTOPE', clue: 'Atoms with same protons but different neutrons', direction: 'across', row: 2, col: 0 },
+          { word: 'CATION', clue: 'Positively charged ion', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Level 6
+      {
+        level: 6,
+        grid: [
+          ['A', 'N', 'I', 'O', 'N', '#', '#'],
+          ['#', '#', '#', '#', '#', '#', '#'],
+          ['V', 'A', 'L', 'E', 'N', 'C', 'E'],
+          ['#', '#', '#', '#', '#', '#', '#'],
+          ['B', 'O', 'N', 'D', '#', '#', '#'],
+        ],
+        words: [
+          { word: 'ANION', clue: 'Negatively charged ion', direction: 'across', row: 0, col: 0 },
+          { word: 'VALENCE', clue: 'Number of bonds an atom can form', direction: 'across', row: 2, col: 0 },
+          { word: 'BOND', clue: 'Force holding atoms together', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Level 7
+      {
+        level: 7,
+        grid: [
+          ['M', 'E', 'T', 'A', 'L', '#', '#', '#'],
+          ['#', '#', '#', '#', '#', '#', '#', '#'],
+          ['C', 'O', 'M', 'P', 'O', 'U', 'N', 'D'],
+          ['#', '#', '#', '#', '#', '#', '#', '#'],
+          ['R', 'E', 'A', 'C', 'T', 'I', 'O', 'N'],
+        ],
+        words: [
+          { word: 'METAL', clue: 'Shiny element that conducts electricity', direction: 'across', row: 0, col: 0 },
+          { word: 'COMPOUND', clue: 'Substance made of two or more elements', direction: 'across', row: 2, col: 0 },
+          { word: 'REACTION', clue: 'Process where substances transform chemically', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Level 8
+      {
+        level: 8,
+        grid: [
+          ['S', 'O', 'L', 'U', 'T', 'I', 'O', 'N'],
+          ['#', '#', '#', '#', '#', '#', '#', '#'],
+          ['S', 'O', 'L', 'V', 'E', 'N', 'T', '#'],
+          ['#', '#', '#', '#', '#', '#', '#', '#'],
+          ['S', 'O', 'L', 'U', 'T', 'E', '#', '#'],
+        ],
+        words: [
+          { word: 'SOLUTION', clue: 'Homogeneous mixture of substances', direction: 'across', row: 0, col: 0 },
+          { word: 'SOLVENT', clue: 'Substance that dissolves solute', direction: 'across', row: 2, col: 0 },
+          { word: 'SOLUTE', clue: 'Substance dissolved in solvent', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Level 9
+      {
+        level: 9,
+        grid: [
+          ['C', 'A', 'T', 'A', 'L', 'Y', 'S', 'T', '#', '#'],
+          ['#', '#', '#', '#', '#', '#', '#', '#', '#', '#'],
+          ['O', 'X', 'I', 'D', 'A', 'T', 'I', 'O', 'N', '#'],
+          ['#', '#', '#', '#', '#', '#', '#', '#', '#', '#'],
+          ['P', 'O', 'L', 'Y', 'M', 'E', 'R', '#', '#', '#'],
+        ],
+        words: [
+          { word: 'CATALYST', clue: 'Substance that speeds up reactions without being consumed', direction: 'across', row: 0, col: 0 },
+          { word: 'OXIDATION', clue: 'Loss of electrons in a reaction', direction: 'across', row: 2, col: 0 },
+          { word: 'POLYMER', clue: 'Large molecule made of repeating units', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Level 10 - Hardest
+      {
+        level: 10,
+        grid: [
+          ['S', 'T', 'O', 'I', 'C', 'H', 'I', 'O', 'M', 'E', 'T', 'R', 'Y'],
+          ['#', '#', '#', '#', '#', '#', '#', '#', '#', '#', '#', '#', '#'],
+          ['E', 'L', 'E', 'C', 'T', 'R', 'O', 'L', 'Y', 'T', 'E', '#', '#'],
+          ['#', '#', '#', '#', '#', '#', '#', '#', '#', '#', '#', '#', '#'],
+          ['E', 'Q', 'U', 'I', 'L', 'I', 'B', 'R', 'I', 'U', 'M', '#', '#'],
+        ],
+        words: [
+          { word: 'STOICHIOMETRY', clue: 'Calculation of quantities in chemical reactions', direction: 'across', row: 0, col: 0 },
+          { word: 'ELECTROLYTE', clue: 'Substance that conducts electricity when dissolved', direction: 'across', row: 2, col: 0 },
+          { word: 'EQUILIBRIUM', clue: 'State where forward and reverse reactions occur at equal rates', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+    ];
+
+    // Russian Crossword Levels
+    const CROSSWORD_LEVELS_RU = [
+      // Уровень 1
+      {
+        level: 1,
+        grid: [
+          ['З', 'О', 'Л', 'О', 'Т', 'О'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['Ж', 'Е', 'Л', 'Е', 'З', 'О'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['В', 'О', 'Д', 'А', '#', '#'],
+        ],
+        words: [
+          { word: 'ЗОЛОТО', clue: 'Символ Au, драгоценный жёлтый металл', direction: 'across', row: 0, col: 0 },
+          { word: 'ЖЕЛЕЗО', clue: 'Символ Fe, магнитный элемент в крови', direction: 'across', row: 2, col: 0 },
+          { word: 'ВОДА', clue: 'H₂O, необходима для жизни', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Уровень 2
+      {
+        level: 2,
+        grid: [
+          ['А', 'З', 'О', 'Т', '#', '#'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['С', 'Е', 'Р', 'А', '#', '#'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['А', 'Т', 'О', 'М', '#', '#'],
+        ],
+        words: [
+          { word: 'АЗОТ', clue: '78% атмосферы', direction: 'across', row: 0, col: 0 },
+          { word: 'СЕРА', clue: 'Жёлтый элемент, пахнет тухлыми яйцами', direction: 'across', row: 2, col: 0 },
+          { word: 'АТОМ', clue: 'Наименьшая единица элемента', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Уровень 3
+      {
+        level: 3,
+        grid: [
+          ['О', 'К', 'С', 'И', 'Д', '#', '#'],
+          ['#', '#', '#', '#', '#', '#', '#'],
+          ['К', 'И', 'С', 'Л', 'О', 'Т', 'А'],
+          ['#', '#', '#', '#', '#', '#', '#'],
+          ['Щ', 'Е', 'Л', 'О', 'Ч', 'Ь', '#'],
+        ],
+        words: [
+          { word: 'ОКСИД', clue: 'Соединение кислорода с другим элементом', direction: 'across', row: 0, col: 0 },
+          { word: 'КИСЛОТА', clue: 'Раствор с pH меньше 7', direction: 'across', row: 2, col: 0 },
+          { word: 'ЩЕЛОЧЬ', clue: 'Раствор с pH больше 7', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Уровень 4
+      {
+        level: 4,
+        grid: [
+          ['П', 'Р', 'О', 'Т', 'О', 'Н'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['Н', 'Е', 'Й', 'Т', 'Р', 'О', 'Н'],
+          ['#', '#', '#', '#', '#', '#', '#'],
+          ['Э', 'Л', 'Е', 'К', 'Т', 'Р', 'О', 'Н'],
+        ],
+        words: [
+          { word: 'ПРОТОН', clue: 'Положительно заряженная частица в ядре', direction: 'across', row: 0, col: 0 },
+          { word: 'НЕЙТРОН', clue: 'Нейтральная частица в ядре', direction: 'across', row: 2, col: 0 },
+          { word: 'ЭЛЕКТРОН', clue: 'Отрицательно заряженная частица', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Уровень 5
+      {
+        level: 5,
+        grid: [
+          ['И', 'З', 'О', 'Т', 'О', 'П'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['К', 'А', 'Т', 'И', 'О', 'Н'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['А', 'Н', 'И', 'О', 'Н'],
+        ],
+        words: [
+          { word: 'ИЗОТОП', clue: 'Атомы с одинаковым числом протонов, но разным числом нейтронов', direction: 'across', row: 0, col: 0 },
+          { word: 'КАТИОН', clue: 'Положительно заряженный ион', direction: 'across', row: 2, col: 0 },
+          { word: 'АНИОН', clue: 'Отрицательно заряженный ион', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Уровень 6-10 (simplified)
+      { level: 6, grid: [['М','Е','Т','А','Л','Л']], words: [{ word: 'МЕТАЛЛ', clue: 'Блестящий элемент, проводящий электричество', direction: 'across', row: 0, col: 0 }] },
+      { level: 7, grid: [['Р','Е','А','К','Ц','И','Я']], words: [{ word: 'РЕАКЦИЯ', clue: 'Процесс химического превращения веществ', direction: 'across', row: 0, col: 0 }] },
+      { level: 8, grid: [['Р','А','С','Т','В','О','Р']], words: [{ word: 'РАСТВОР', clue: 'Однородная смесь веществ', direction: 'across', row: 0, col: 0 }] },
+      { level: 9, grid: [['К','А','Т','А','Л','И','З','А','Т','О','Р']], words: [{ word: 'КАТАЛИЗАТОР', clue: 'Ускоряет реакции, не расходуясь', direction: 'across', row: 0, col: 0 }] },
+      { level: 10, grid: [['С','Т','Е','Х','И','О','М','Е','Т','Р','И','Я']], words: [{ word: 'СТЕХИОМЕТРИЯ', clue: 'Расчёт количеств в химических реакциях', direction: 'across', row: 0, col: 0 }] },
+    ];
+
+    // Kazakh Crossword Levels
+    const CROSSWORD_LEVELS_KZ = [
+      // Деңгей 1
+      {
+        level: 1,
+        grid: [
+          ['А', 'Л', 'Т', 'Ы', 'Н'],
+          ['#', '#', '#', '#', '#'],
+          ['Т', 'Е', 'М', 'І', 'Р'],
+          ['#', '#', '#', '#', '#'],
+          ['С', 'У', '#', '#', '#'],
+        ],
+        words: [
+          { word: 'АЛТЫН', clue: 'Символы Au, асыл сары металл', direction: 'across', row: 0, col: 0 },
+          { word: 'ТЕМІР', clue: 'Символы Fe, қандағы магнитті элемент', direction: 'across', row: 2, col: 0 },
+          { word: 'СУ', clue: 'H₂O, өмір үшін қажет', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Деңгей 2
+      {
+        level: 2,
+        grid: [
+          ['А', 'З', 'О', 'Т'],
+          ['#', '#', '#', '#'],
+          ['К', 'Ү', 'К', 'І', 'Р', 'Т'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['А', 'Т', 'О', 'М'],
+        ],
+        words: [
+          { word: 'АЗОТ', clue: 'Атмосфераның 78% құрайды', direction: 'across', row: 0, col: 0 },
+          { word: 'КҮКІРТ', clue: 'Сары элемент, шірік жұмыртқа иісі', direction: 'across', row: 2, col: 0 },
+          { word: 'АТОМ', clue: 'Элементтің ең кіші бөлігі', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Деңгей 3
+      {
+        level: 3,
+        grid: [
+          ['О', 'К', 'С', 'И', 'Д'],
+          ['#', '#', '#', '#', '#'],
+          ['Қ', 'Ы', 'Ш', 'Қ', 'Ы', 'Л'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['С', 'І', 'Л', 'Т', 'І'],
+        ],
+        words: [
+          { word: 'ОКСИД', clue: 'Оттегінің басқа элементпен қосындысы', direction: 'across', row: 0, col: 0 },
+          { word: 'ҚЫШҚЫЛ', clue: 'pH 7-ден кіші ерітінді', direction: 'across', row: 2, col: 0 },
+          { word: 'СІЛТІ', clue: 'pH 7-ден үлкен ерітінді', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Деңгей 4
+      {
+        level: 4,
+        grid: [
+          ['П', 'Р', 'О', 'Т', 'О', 'Н'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['Н', 'Е', 'Й', 'Т', 'Р', 'О', 'Н'],
+          ['#', '#', '#', '#', '#', '#', '#'],
+          ['Э', 'Л', 'Е', 'К', 'Т', 'Р', 'О', 'Н'],
+        ],
+        words: [
+          { word: 'ПРОТОН', clue: 'Ядродағы оң зарядты бөлшек', direction: 'across', row: 0, col: 0 },
+          { word: 'НЕЙТРОН', clue: 'Ядродағы бейтарап бөлшек', direction: 'across', row: 2, col: 0 },
+          { word: 'ЭЛЕКТРОН', clue: 'Теріс зарядты бөлшек', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Деңгей 5
+      {
+        level: 5,
+        grid: [
+          ['И', 'З', 'О', 'Т', 'О', 'П'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['К', 'А', 'Т', 'И', 'О', 'Н'],
+          ['#', '#', '#', '#', '#', '#'],
+          ['А', 'Н', 'И', 'О', 'Н'],
+        ],
+        words: [
+          { word: 'ИЗОТОП', clue: 'Протондар саны бірдей, нейтрондар саны әр түрлі атомдар', direction: 'across', row: 0, col: 0 },
+          { word: 'КАТИОН', clue: 'Оң зарядты ион', direction: 'across', row: 2, col: 0 },
+          { word: 'АНИОН', clue: 'Теріс зарядты ион', direction: 'across', row: 4, col: 0 },
+        ]
+      },
+      // Деңгей 6-10 (simplified)
+      { level: 6, grid: [['М','Е','Т','А','Л','Л']], words: [{ word: 'МЕТАЛЛ', clue: 'Электр өткізетін жылтыр элемент', direction: 'across', row: 0, col: 0 }] },
+      { level: 7, grid: [['Р','Е','А','К','Ц','И','Я']], words: [{ word: 'РЕАКЦИЯ', clue: 'Заттардың химиялық түрленуі', direction: 'across', row: 0, col: 0 }] },
+      { level: 8, grid: [['Е','Р','І','Т','І','Н','Д','І']], words: [{ word: 'ЕРІТІНДІ', clue: 'Заттардың біртекті қоспасы', direction: 'across', row: 0, col: 0 }] },
+      { level: 9, grid: [['К','А','Т','А','Л','И','З','А','Т','О','Р']], words: [{ word: 'КАТАЛИЗАТОР', clue: 'Реакцияны тездетеді, өзі жұмсалмайды', direction: 'across', row: 0, col: 0 }] },
+      { level: 10, grid: [['С','Т','Е','Х','И','О','М','Е','Т','Р','И','Я']], words: [{ word: 'СТЕХИОМЕТРИЯ', clue: 'Химиялық реакциялардағы мөлшерлерді есептеу', direction: 'across', row: 0, col: 0 }] },
+    ];
+
+    // ===== SCREEN RENDERERS (placeholders - will be implemented) =====
+
+    function renderNameEntry(app) {
+      app.innerHTML = `
+        <div style="max-width: 600px; margin: 100px auto; text-align: center;">
+          <h1>${t('appTitle')}</h1>
+          <p class="blink" style="font-family: 'Press Start 2P', monospace; font-size: 14px; color: var(--green); margin: 30px 0;">
+            ${t('insertCoin')}
+          </p>
+
+          <div style="margin: 50px 0;">
+            <label style="display: block; font-family: 'Press Start 2P', monospace; font-size: 12px; color: var(--amber); margin-bottom: 15px;">
+              ${t('enterName')}
+            </label>
+            <input
+              type="text"
+              id="nameInput"
+              maxlength="10"
+              placeholder=""
+              style="width: 100%; max-width: 400px; margin: 0 auto; display: block;"
+              autocomplete="off"
+            />
+          </div>
+
+          <button id="startBtn" class="btn btn-large" disabled>
+            ${t('start')}
+          </button>
+        </div>
+      `;
+
+      const nameInput = document.getElementById('nameInput');
+      const startBtn = document.getElementById('startBtn');
+
+      // Auto-focus input
+      nameInput.focus();
+
+      // Input validation
+      nameInput.addEventListener('input', (e) => {
+        let value = e.target.value;
+
+        // Allow alphanumeric, underscore, and Cyrillic letters (Russian + Kazakh)
+        value = value.replace(/[^a-zA-Z0-9_А-Яа-яЁёҐґЄєІіЇїҮүҰұҚқҢңҒғӘәӨөҺһ]/g, '');
+
+        // Convert to uppercase
+        value = value.toUpperCase();
+
+        e.target.value = value;
+
+        // Enable/disable start button
+        startBtn.disabled = value.length === 0;
+      });
+
+      // Start button click
+      startBtn.addEventListener('click', () => {
+        const name = nameInput.value.trim();
+        if (name) {
+          SOUNDS.click();
+          setUsername(name);
+          navigate(SCREENS.HUB);
+        }
+      });
+
+      // Enter key to submit
+      nameInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !startBtn.disabled) {
+          startBtn.click();
+        }
+      });
+    }
+
+    function renderHub(app) {
+      const username = getUsername();
+
+      app.innerHTML = `
+        <div class="top-bar">
+          <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+            <div class="player-name">${t('player')}: ${username}</div>
+            <button class="btn" id="logoutBtn" style="font-size: 10px; padding: 8px 12px; min-height: 40px;">${t('logout')}</button>
+          </div>
+          <div class="lang-switcher">
+            <button class="lang-btn ${LANG === 'en' ? 'active' : ''}" data-lang="en">EN</button>
+            <button class="lang-btn ${LANG === 'ru' ? 'active' : ''}" data-lang="ru">RU</button>
+            <button class="lang-btn ${LANG === 'kz' ? 'active' : ''}" data-lang="kz">KZ</button>
+          </div>
+        </div>
+
+        <h1>${t('selectGame')}</h1>
+
+        <div class="cards-container">
+          <div class="game-card" data-game="scanword">
+            <h3>${t('scanwordTitle')}</h3>
+            <p>${t('scanwordDesc')}</p>
+          </div>
+
+          <div class="game-card" data-game="millionaire">
+            <h3>${t('millionaireTitle')}</h3>
+            <p>${t('millionaireDesc')}</p>
+          </div>
+
+          <div class="game-card" data-game="blitz">
+            <h3>${t('blitzTitle')}</h3>
+            <p>${t('blitzDesc')}</p>
+          </div>
+        </div>
+
+        <div class="text-center mt-30">
+          <button id="leaderboardBtn" class="btn btn-large btn-green">
+            ${t('leaderboard')}
+          </button>
+        </div>
+      `;
+
+      // Language switcher
+      const langBtns = app.querySelectorAll('.lang-btn');
+      langBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const lang = btn.dataset.lang;
+          SOUNDS.click();
+
+          setLanguage(lang);
+          navigate(currentScreen, gameState); // Re-render with new language
+        });
+      });
+
+      // Game cards
+      const gameCards = app.querySelectorAll('.game-card');
+      gameCards.forEach(card => {
+        card.addEventListener('click', () => {
+          const game = card.dataset.game;
+          SOUNDS.click();
+
+          switch (game) {
+            case 'scanword':
+              navigate(SCREENS.SCANWORD_GAME, { level: 1, totalScore: 0 });
+              break;
+            case 'millionaire':
+              navigate(SCREENS.MILLIONAIRE_INTRO);
+              break;
+            case 'blitz':
+              navigate(SCREENS.BLITZ_SELECT);
+              break;
+          }
+        });
+      });
+
+      // Leaderboard button
+      document.getElementById('leaderboardBtn').addEventListener('click', () => {
+        SOUNDS.click();
+        navigate(SCREENS.LEADERBOARD, { activeTab: 'scanword' });
+      });
+
+      // Logout button
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        SOUNDS.click();
+
+        const modal = showModal(`
+          <h2>${t('logout')}</h2>
+          <p class="body-text" style="margin: 20px 0;">${t('logoutConfirm')}</p>
+          <div class="modal-buttons">
+            <button class="btn btn-large btn-danger" id="confirmLogoutBtn">${t('logout')}</button>
+            <button class="btn btn-large" id="cancelLogoutBtn">${t('back')}</button>
+          </div>
+        `);
+
+        setTimeout(() => {
+          document.getElementById('confirmLogoutBtn')?.addEventListener('click', () => {
+            SOUNDS.click();
+            localStorage.removeItem(STORAGE_KEYS.USERNAME);
+            closeModal(modal);
+            navigate(SCREENS.NAME_ENTRY);
+          });
+
+          document.getElementById('cancelLogoutBtn')?.addEventListener('click', () => {
+            SOUNDS.click();
+            closeModal(modal);
+          });
+        }, 100);
+      });
+    }
+
+    function renderLeaderboard(app, params = {}) {
+      let activeTab = params.activeTab || 'scanword';
+
+      function renderLeaderboardContent() {
+        app.innerHTML = `
+          <h1>${t('leaderboard')}</h1>
+
+          <div class="leaderboard-tabs">
+            <button class="btn tab-btn ${activeTab === 'scanword' ? 'btn-green' : ''}" data-tab="scanword">
+              ${t('scanwordTitle')}
+            </button>
+            <button class="btn tab-btn ${activeTab === 'millionaire' ? 'btn-green' : ''}" data-tab="millionaire">
+              ${t('millionaireTitle')}
+            </button>
+            <button class="btn tab-btn ${activeTab === 'blitz' ? 'btn-green' : ''}" data-tab="blitz">
+              ${t('blitzTitle')}
+            </button>
+          </div>
+
+          <div id="leaderboardTable"></div>
+
+          <div class="text-center mt-30">
+            <button id="backBtn" class="btn btn-large">
+              ${t('back')}
+            </button>
+          </div>
+        `;
+
+        // Render table for active tab
+        renderTable(activeTab);
+
+        // Tab buttons
+        const tabBtns = app.querySelectorAll('.tab-btn');
+        tabBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeTab = btn.dataset.tab;
+            SOUNDS.click();
+            renderLeaderboardContent();
+          });
+        });
+
+        // Back button
+        document.getElementById('backBtn').addEventListener('click', () => {
+          SOUNDS.click();
+          navigate(SCREENS.HUB);
+        });
+      }
+
+      function renderTable(game) {
+        const tableContainer = document.getElementById('leaderboardTable');
+        let gameKey;
+
+        switch (game) {
+          case 'scanword':
+            gameKey = STORAGE_KEYS.SCANWORD_SCORES;
+            break;
+          case 'millionaire':
+            gameKey = STORAGE_KEYS.MILLIONAIRE_SCORES;
+            break;
+          case 'blitz':
+            gameKey = STORAGE_KEYS.BLITZ_SCORES;
+            break;
+        }
+
+        const scores = getScores(gameKey);
+
+        if (scores.length === 0) {
+          tableContainer.innerHTML = `
+            <div class="empty-state">${t('noScores')}</div>
+          `;
+          return;
+        }
+
+        let tableHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>${t('rank')}</th>
+                <th>${t('name')}</th>
+                <th>${t('score')}</th>
+                <th>${t('date')}</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+
+        scores.forEach((score, index) => {
+          tableHTML += `
+            <tr>
+              <td>${index + 1}</td>
+              <td>${score.name}</td>
+              <td>${score.score.toLocaleString()}</td>
+              <td>${score.date}</td>
+            </tr>
+          `;
+        });
+
+        tableHTML += `
+            </tbody>
+          </table>
+        `;
+
+        tableContainer.innerHTML = tableHTML;
+      }
+
+      renderLeaderboardContent();
+    }
+
+    function renderScanwordGame(app, params) {
+      const level = params.level || 1;
+      const totalScore = params.totalScore || 0;
+      const crosswordLevels = getCrosswordLevels();
+      const levelData = crosswordLevels[level - 1];
+
+      if (!levelData) {
+        // All levels complete!
+        navigate(SCREENS.SCANWORD_COMPLETE, { totalScore });
+        return;
+      }
+
+      const grid = levelData.grid;
+      const words = levelData.words;
+      const rows = grid.length;
+      const cols = grid[0].length;
+
+      // Game state
+      let currentWordIndex = 0;
+      let userGrid = grid.map(row => row.map(cell => cell === '#' ? '#' : ''));
+      let completedWords = new Set();
+      let timerInterval = null;
+      let timeRemaining = 180; // 3 minutes per word
+      let levelScore = 0;
+
+      function renderGame() {
+        const currentWord = words[currentWordIndex];
+        const wordsLeft = words.length - completedWords.size;
+
+        app.innerHTML = `
+          <div style="max-width: 900px; margin: 0 auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+              <h2>${t('level')} ${level}</h2>
+              <div style="font-family: 'Press Start 2P', monospace; font-size: 12px; color: var(--green);">
+                ${t('score')}: ${totalScore + levelScore}
+              </div>
+            </div>
+
+            <div class="timer-bar-container">
+              <div class="timer-bar" id="timerBar" style="width: 100%;"></div>
+              <div class="timer-text" id="timerText">${timeRemaining}${t('secondsShort')}</div>
+            </div>
+
+            <div style="text-align: center; margin: 20px 0;">
+              <div style="font-family: 'Press Start 2P', monospace; font-size: 10px; color: var(--dim); margin-bottom: 10px;">
+                ${t('wordsComplete')}: ${completedWords.size} / ${words.length}
+              </div>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 30px;">
+              <div id="crosswordContainer" class="crossword-container"></div>
+            </div>
+
+            <div style="background: var(--bg2); border: 2px solid var(--amber); padding: 20px; margin-bottom: 20px;">
+              <div style="font-family: 'Press Start 2P', monospace; font-size: 10px; color: var(--amber); margin-bottom: 10px;">
+                ${t('clue')}:
+              </div>
+              <div id="currentClue" class="body-text" style="font-size: 18px; line-height: 1.6;">
+                ${currentWord ? currentWord.clue : t('allWordsComplete')}
+              </div>
+            </div>
+
+            <div class="flex-center">
+              <button id="submitBtn" class="btn btn-large btn-green">${t('submitWord')}</button>
+              <button id="backBtn" class="btn btn-large">${t('back')}</button>
+            </div>
+          </div>
+        `;
+
+        renderCrosswordGrid();
+        startTimer();
+
+        // Event listeners
+        document.getElementById('submitBtn').addEventListener('click', checkCurrentWord);
+        document.getElementById('backBtn').addEventListener('click', () => {
+          stopTimer();
+          SOUNDS.click();
+          navigate(SCREENS.HUB);
+        });
+
+        // Keyboard input
+        document.addEventListener('keydown', handleKeyInput);
+      }
+
+      function renderCrosswordGrid() {
+        const container = document.getElementById('crosswordContainer');
+        const gridHTML = `
+          <div class="crossword-grid" style="grid-template-columns: repeat(${cols}, 35px); grid-template-rows: repeat(${rows}, 35px);">
+            ${grid.map((row, r) => row.map((cell, c) => {
+              const isBlack = cell === '#';
+              const userValue = userGrid[r][c];
+              const isActive = isCurrentWordCell(r, c);
+              const isCorrect = isCellCorrect(r, c);
+
+              let cellClass = 'crossword-cell';
+              if (isBlack) cellClass += ' black';
+              else if (isActive) cellClass += ' active';
+              else if (isCorrect) cellClass += ' correct';
+
+              return `<div class="crossword-cell ${cellClass}" data-row="${r}" data-col="${c}">
+                ${!isBlack ? (userValue || '') : ''}
+              </div>`;
+            }).join('')).join('')}
+          </div>
+        `;
+
+        container.innerHTML = gridHTML;
+
+        // Cell click handlers
+        const cells = container.querySelectorAll('.crossword-cell:not(.black)');
+        cells.forEach(cell => {
+          cell.addEventListener('click', () => {
+            const row = parseInt(cell.dataset.row);
+            const col = parseInt(cell.dataset.col);
+            selectWordAtCell(row, col);
+          });
+        });
+      }
+
+      function isCurrentWordCell(row, col) {
+        if (completedWords.has(currentWordIndex)) return false;
+
+        const word = words[currentWordIndex];
+        if (word.direction === 'across') {
+          return row === word.row && col >= word.col && col < word.col + word.word.length;
+        } else {
+          return col === word.col && row >= word.row && row < word.row + word.word.length;
+        }
+      }
+
+      function isCellCorrect(row, col) {
+        // Check if this cell belongs to any completed word
+        for (let idx of completedWords) {
+          const word = words[idx];
+          if (word.direction === 'across') {
+            if (row === word.row && col >= word.col && col < word.col + word.word.length) {
+              return true;
+            }
+          } else {
+            if (col === word.col && row >= word.row && row < word.row + word.word.length) {
+              return true;
+            }
+          }
+        }
+        return false;
+      }
+
+      function selectWordAtCell(row, col) {
+        // Find which word this cell belongs to
+        for (let i = 0; i < words.length; i++) {
+          if (completedWords.has(i)) continue;
+
+          const word = words[i];
+          if (word.direction === 'across') {
+            if (row === word.row && col >= word.col && col < word.col + word.word.length) {
+              currentWordIndex = i;
+              resetTimer();
+              renderGame();
+              return;
+            }
+          } else {
+            if (col === word.col && row >= word.row && row < word.row + word.word.length) {
+              currentWordIndex = i;
+              resetTimer();
+              renderGame();
+              return;
+            }
+          }
+        }
+      }
+
+      function handleKeyInput(e) {
+        if (completedWords.has(currentWordIndex)) return;
+
+        const word = words[currentWordIndex];
+        const key = e.key.toUpperCase();
+
+        // Accept both Latin and Cyrillic letters (single character only)
+        if (/^[A-ZА-ЯЁҐЄІЇҮҰҚҢҒӘӨҺ]$/.test(key)) {
+          e.preventDefault();
+
+          // Find first empty cell in current word
+          for (let i = 0; i < word.word.length; i++) {
+            const row = word.direction === 'across' ? word.row : word.row + i;
+            const col = word.direction === 'across' ? word.col + i : word.col;
+
+            if (!userGrid[row][col]) {
+              userGrid[row][col] = key;
+              renderCrosswordGrid();
+              return;
+            }
+          }
+        } else if (e.key === 'Backspace') {
+          e.preventDefault();
+
+          // Find last filled cell in current word and clear it
+          for (let i = word.word.length - 1; i >= 0; i--) {
+            const row = word.direction === 'across' ? word.row : word.row + i;
+            const col = word.direction === 'across' ? word.col + i : word.col;
+
+            if (userGrid[row][col]) {
+              userGrid[row][col] = '';
+              renderCrosswordGrid();
+              return;
+            }
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          checkCurrentWord();
+        }
+      }
+
+      function checkCurrentWord() {
+        if (completedWords.has(currentWordIndex)) return;
+
+        const word = words[currentWordIndex];
+        let userWord = '';
+
+        for (let i = 0; i < word.word.length; i++) {
+          const row = word.direction === 'across' ? word.row : word.row + i;
+          const col = word.direction === 'across' ? word.col + i : word.col;
+          userWord += userGrid[row][col] || '';
+        }
+
+        if (userWord === word.word) {
+          // Correct!
+          SOUNDS.correct();
+          completedWords.add(currentWordIndex);
+          levelScore += word.word.length * level * 10; // Score: letters × level multiplier × 10
+
+          // Move to next incomplete word
+          let found = false;
+          for (let i = 0; i < words.length; i++) {
+            if (!completedWords.has(i)) {
+              currentWordIndex = i;
+              found = true;
+              break;
+            }
+          }
+
+          if (!found) {
+            // Level complete!
+            stopTimer();
+            document.removeEventListener('keydown', handleKeyInput);
+            showLevelComplete();
+            return;
+          }
+
+          resetTimer();
+          renderGame();
+        } else {
+          // Wrong answer
+          SOUNDS.wrong();
+          showToast(t('wrong'));
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+
+        timerInterval = setInterval(() => {
+          timeRemaining--;
+
+          const timerBar = document.getElementById('timerBar');
+          const timerText = document.getElementById('timerText');
+
+          if (timerBar && timerText) {
+            const percentage = (timeRemaining / 180) * 100;
+            timerBar.style.width = percentage + '%';
+            timerText.textContent = timeRemaining + t('secondsShort');
+
+            if (timeRemaining <= 10) {
+              timerBar.classList.add('critical');
+              if (timeRemaining === 10) SOUNDS.warning();
+            }
+          }
+
+          if (timeRemaining <= 0) {
+            handleTimeout();
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function resetTimer() {
+        timeRemaining = 180;
+        stopTimer();
+      }
+
+      function handleTimeout() {
+        stopTimer();
+        SOUNDS.wrong();
+        showToast(t('timeout'));
+
+        // Mark word as failed (lock it)
+        completedWords.add(currentWordIndex);
+
+        // Move to next word
+        let found = false;
+        for (let i = 0; i < words.length; i++) {
+          if (!completedWords.has(i)) {
+            currentWordIndex = i;
+            found = true;
+            break;
+          }
+        }
+
+        if (!found) {
+          // All words done or timed out
+          document.removeEventListener('keydown', handleKeyInput);
+          showLevelComplete();
+          return;
+        }
+
+        resetTimer();
+        renderGame();
+      }
+
+      function showLevelComplete() {
+        const finalLevelScore = levelScore;
+        const finalTotalScore = totalScore + finalLevelScore;
+
+        const modal = showModal(`
+          <h2>${t('levelComplete')}</h2>
+          <div class="text-center mt-20 mb-20">
+            <div class="body-text" style="color: var(--amber); margin-bottom: 15px;">
+              ${t('level')} ${level} ${t('score')}: ${finalLevelScore}
+            </div>
+            <div class="score-large">
+              ${t('finalScore')}: ${finalTotalScore}
+            </div>
+          </div>
+          <div class="modal-buttons">
+            ${level < 10 ? `<button class="btn btn-large btn-green" id="nextLevelBtn">${t('nextLevel')}</button>` : ''}
+            <button class="btn btn-large" id="doneBtn">${level < 10 ? t('back') : t('finish')}</button>
+          </div>
+        `);
+
+        if (level < 10) {
+          document.getElementById('nextLevelBtn').addEventListener('click', () => {
+            SOUNDS.click();
+            closeModal(modal);
+            navigate(SCREENS.SCANWORD_GAME, { level: level + 1, totalScore: finalTotalScore });
+          });
+        } else {
+          // Save final score
+          saveScore(STORAGE_KEYS.SCANWORD_SCORES, finalTotalScore);
+        }
+
+        document.getElementById('doneBtn').addEventListener('click', () => {
+          SOUNDS.click();
+          closeModal(modal);
+          if (level >= 10) {
+            saveScore(STORAGE_KEYS.SCANWORD_SCORES, finalTotalScore);
+          }
+          navigate(SCREENS.HUB);
+        });
+      }
+
+      renderGame();
+    }
+
+    function renderScanwordComplete(app, params) {
+      app.innerHTML = `
+        <div style="max-width: 700px; margin: 100px auto; text-align: center;">
+          <h1>${t('scanwordTitle')}</h1>
+          <p class="body-text" style="margin: 30px 0; color: var(--dim);">
+            ${t('comingSoon')}
+          </p>
+          <button id="backBtn" class="btn btn-large">${t('back')}</button>
+        </div>
+      `;
+
+      document.getElementById('backBtn').addEventListener('click', () => {
+        SOUNDS.click();
+        navigate(SCREENS.HUB);
+      });
+    }
+
+    function renderMillionaireIntro(app) {
+      const username = getUsername();
+
+      app.innerHTML = `
+        <div style="max-width: 700px; margin: 100px auto; text-align: center;">
+          <h1>${t('millionaireTitle')}</h1>
+          <p class="body-text" style="margin: 30px 0; color: var(--dim);">
+            ${t('millionaireIntro')}<br/>
+            ${t('wrongAnswerGameOver')}<br/>
+            ${t('safeLevels')}
+          </p>
+
+          <div style="background: var(--bg2); border: 2px solid var(--amber); padding: 20px; margin: 30px 0;">
+            <h3 style="margin-bottom: 15px;">${t('lifelines')} (3)</h3>
+            <div style="text-align: left; font-size: 18px; line-height: 2;">
+              <div><span style="color: var(--amber);">${t('lifeline5050')}</span> - ${t('remove2Wrong')}</div>
+              <div><span style="color: var(--amber);">${t('lifelineHint')}</span> - ${t('showExtraClue')}</div>
+              <div><span style="color: var(--amber);">${t('lifelineRemove')}</span> - ${t('remove1Wrong')}</div>
+            </div>
+          </div>
+
+          <button id="startBtn" class="btn btn-large btn-green">${t('start')}</button>
+          <button id="backBtn" class="btn btn-large mt-20">${t('back')}</button>
+        </div>
+      `;
+
+      document.getElementById('startBtn').addEventListener('click', () => {
+        SOUNDS.click();
+        startMillionaireGame();
+      });
+
+      document.getElementById('backBtn').addEventListener('click', () => {
+        SOUNDS.click();
+        navigate(SCREENS.HUB);
+      });
+    }
+
+    function startMillionaireGame() {
+      // Select questions for this game
+      const easyQuestions = MILLIONAIRE_QUESTIONS.filter(q => q.difficulty === 'easy');
+      const mediumQuestions = MILLIONAIRE_QUESTIONS.filter(q => q.difficulty === 'medium');
+      const hardQuestions = MILLIONAIRE_QUESTIONS.filter(q => q.difficulty === 'hard');
+
+      const shuffle = arr => arr.sort(() => Math.random() - 0.5);
+
+      const selectedQuestions = [
+        ...shuffle([...easyQuestions]).slice(0, 5),    // Q1-5
+        ...shuffle([...mediumQuestions]).slice(0, 5),  // Q6-10
+        ...shuffle([...hardQuestions]).slice(0, 5),    // Q11-15
+      ];
+
+      navigate(SCREENS.MILLIONAIRE_GAME, {
+        questions: selectedQuestions,
+        currentQuestion: 0,
+        lifelines: { fifty50: true, hint: true, removeOne: true },
+      });
+    }
+
+    function renderMillionaireGame(app, params) {
+      const { questions, currentQuestion, lifelines } = params;
+      const questionData = questions[currentQuestion];
+      const qKey = questionData.q;
+      const options = [0, 1, 2, 3].map(i => t(`${qKey}_opt${i}`));
+      const hintText = t(`${qKey}_hint`);
+      const currentPrize = PRIZE_LADDER[currentQuestion];
+      let answeredCorrect = null; // null, true, or false
+      let selectedOption = null;
+      let removedOptions = new Set();
+
+      function renderQuestion() {
+        app.innerHTML = `
+          <div style="max-width: 1000px; margin: 0 auto;">
+            <div style="display: flex; gap: 30px; margin-bottom: 30px; flex-wrap: wrap;">
+              <!-- Prize Ladder -->
+              <div style="flex: 0 0 200px; min-width: 200px;">
+                <div class="prize-ladder">
+                  ${PRIZE_LADDER.map((prize, idx) => `
+                    <div class="prize-item ${idx === currentQuestion ? 'current' : ''} ${prize.safe ? 'safe' : ''}">
+                      <span>Q${idx + 1}</span>
+                      <span>${prize.points.toLocaleString()}</span>
+                    </div>
+                  `).reverse().join('')}
+                </div>
+              </div>
+
+              <!-- Main Game Area -->
+              <div style="flex: 1; min-width: 300px;">
+                <div style="text-align: center; margin-bottom: 20px;">
+                  <h2>${t('question')} ${currentQuestion + 1} / 15</h2>
+                </div>
+
+                <!-- Lifelines -->
+                <div class="lifelines">
+                  <button class="btn lifeline-btn ${!lifelines.fifty50 ? 'btn-danger' : ''}" id="fifty50Btn" ${!lifelines.fifty50 || answeredCorrect !== null ? 'disabled' : ''}>
+                    ${t('lifeline5050')}
+                  </button>
+                  <button class="btn lifeline-btn ${!lifelines.hint ? 'btn-danger' : ''}" id="hintBtn" ${!lifelines.hint || answeredCorrect !== null ? 'disabled' : ''}>
+                    ${t('lifelineHint')}
+                  </button>
+                  <button class="btn lifeline-btn ${!lifelines.removeOne ? 'btn-danger' : ''}" id="removeOneBtn" ${!lifelines.removeOne || answeredCorrect !== null ? 'disabled' : ''}>
+                    ${t('lifelineRemove')}
+                  </button>
+                </div>
+
+                <!-- Question -->
+                <div class="question-box">
+                  ${t(qKey)}
+                </div>
+
+                <!-- Options -->
+                <div class="options-grid">
+                  ${options.map((option, idx) => {
+                    let btnClass = 'option-btn btn';
+                    let disabled = answeredCorrect !== null || removedOptions.has(idx);
+
+                    if (answeredCorrect !== null) {
+                      if (idx === questionData.correct) btnClass += ' correct';
+                      else if (idx === selectedOption) btnClass += ' wrong';
+                    }
+
+                    if (removedOptions.has(idx)) {
+                      return `<div style="visibility: hidden;"></div>`;
+                    }
+
+                    return `
+                      <button class="${btnClass}" data-option="${idx}" ${disabled ? 'disabled' : ''}>
+                        ${String.fromCharCode(65 + idx)}: ${option}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${answeredCorrect !== null ? `
+                  <div class="flex-center mt-30">
+                    <button class="btn btn-large btn-green" id="nextBtn">
+                      ${answeredCorrect ? t('next') : t('continue')}
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="text-center">
+              <button id="quitBtn" class="btn" ${answeredCorrect !== null ? 'disabled' : ''}>${t('quitTakePrize')}</button>
+            </div>
+          </div>
+        `;
+
+        // Option button handlers
+        if (answeredCorrect === null) {
+          document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const optionIdx = parseInt(btn.dataset.option);
+              selectAnswer(optionIdx);
+            });
+          });
+        }
+
+        // Lifeline handlers
+        if (answeredCorrect === null) {
+          document.getElementById('fifty50Btn')?.addEventListener('click', useFiftyFifty);
+          document.getElementById('hintBtn')?.addEventListener('click', useHint);
+          document.getElementById('removeOneBtn')?.addEventListener('click', useRemoveOne);
+        }
+
+        // Next button
+        if (answeredCorrect !== null) {
+          document.getElementById('nextBtn').addEventListener('click', () => {
+            SOUNDS.click();
+            if (answeredCorrect) {
+              // Move to next question
+              if (currentQuestion < 14) {
+                navigate(SCREENS.MILLIONAIRE_GAME, {
+                  questions,
+                  currentQuestion: currentQuestion + 1,
+                  lifelines,
+                });
+              } else {
+                // Won!
+                navigate(SCREENS.MILLIONAIRE_END, {
+                  won: true,
+                  prize: PRIZE_LADDER[14].points,
+                });
+              }
+            } else {
+              // Game over
+              const safePrize = getSafePrize(currentQuestion);
+              navigate(SCREENS.MILLIONAIRE_END, {
+                won: false,
+                prize: safePrize,
+              });
+            }
+          });
+        }
+
+        // Quit button
+        document.getElementById('quitBtn')?.addEventListener('click', () => {
+          if (answeredCorrect !== null) return;
+
+          SOUNDS.click();
+          const prize = currentQuestion > 0 ? PRIZE_LADDER[currentQuestion - 1].points : 0;
+          navigate(SCREENS.MILLIONAIRE_END, {
+            won: false,
+            prize,
+            quit: true,
+          });
+        });
+      }
+
+      function selectAnswer(optionIdx) {
+        selectedOption = optionIdx;
+        const correct = optionIdx === questionData.correct;
+        answeredCorrect = correct;
+
+        if (correct) {
+          SOUNDS.correct();
+        } else {
+          SOUNDS.wrong();
+        }
+
+        // Re-render with feedback
+        setTimeout(() => {
+          renderQuestion();
+        }, 100);
+      }
+
+      function useFiftyFifty() {
+        if (!lifelines.fifty50) return;
+
+        SOUNDS.click();
+        lifelines.fifty50 = false;
+
+        // Remove 2 wrong answers
+        const wrongOptions = options
+          .map((_, idx) => idx)
+          .filter(idx => idx !== questionData.correct && !removedOptions.has(idx));
+
+        const toRemove = wrongOptions.sort(() => Math.random() - 0.5).slice(0, 2);
+        toRemove.forEach(idx => removedOptions.add(idx));
+
+        renderQuestion();
+        showToast(t('usedLifeline') + ': ' + t('lifeline5050'));
+      }
+
+      function useHint() {
+        if (!lifelines.hint) return;
+
+        SOUNDS.click();
+        lifelines.hint = false;
+
+        showModal(`
+          <h2>${t('lifelineHint')}</h2>
+          <p class="body-text" style="margin: 20px 0;">${hintText}</p>
+          <div class="modal-buttons">
+            <button class="btn btn-large" id="closeHintBtn">${t('ok')}</button>
+          </div>
+        `);
+
+        setTimeout(() => {
+          document.getElementById('closeHintBtn')?.addEventListener('click', () => {
+            document.querySelector('.modal-overlay')?.remove();
+          });
+        }, 100);
+
+        renderQuestion();
+      }
+
+      function useRemoveOne() {
+        if (!lifelines.removeOne) return;
+
+        SOUNDS.click();
+        lifelines.removeOne = false;
+
+        // Remove 1 wrong answer
+        const wrongOptions = options
+          .map((_, idx) => idx)
+          .filter(idx => idx !== questionData.correct && !removedOptions.has(idx));
+
+        if (wrongOptions.length > 0) {
+          const toRemove = wrongOptions[Math.floor(Math.random() * wrongOptions.length)];
+          removedOptions.add(toRemove);
+        }
+
+        renderQuestion();
+        showToast(t('usedLifeline') + ': ' + t('lifelineRemove'));
+      }
+
+      function getSafePrize(questionIdx) {
+        // Find the last safe prize reached
+        for (let i = questionIdx - 1; i >= 0; i--) {
+          if (PRIZE_LADDER[i].safe) {
+            return PRIZE_LADDER[i].points;
+          }
+        }
+        return 0;
+      }
+
+      renderQuestion();
+    }
+
+    function renderMillionaireEnd(app, params) {
+      const { won, prize, quit } = params;
+
+      if (!quit && prize > 0) {
+        saveScore(STORAGE_KEYS.MILLIONAIRE_SCORES, prize);
+      }
+
+      let message = '';
+      if (won) {
+        message = `🏆 ${t('youWin')}! 🏆`;
+      } else if (quit) {
+        message = t('youQuit');
+      } else {
+        message = t('gameOver');
+      }
+
+      app.innerHTML = `
+        <div style="max-width: 600px; margin: 100px auto; text-align: center;">
+          <h1 style="font-size: clamp(20px, 5vw, 36px); margin-bottom: 40px;">${message}</h1>
+
+          <div class="score-display mb-30">
+            <div style="font-family: 'Press Start 2P', monospace; font-size: 14px; color: var(--dim); margin-bottom: 15px;">
+              ${t('prizeWon')}
+            </div>
+            <div class="score-large">
+              ${prize.toLocaleString()} ${t('pointsShort')}
+            </div>
+          </div>
+
+          <div class="flex-center">
+            <button id="playAgainBtn" class="btn btn-large btn-green">${t('playAgain')}</button>
+            <button id="backBtn" class="btn btn-large">${t('back')}</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('playAgainBtn').addEventListener('click', () => {
+        SOUNDS.click();
+        startMillionaireGame();
+      });
+
+      document.getElementById('backBtn').addEventListener('click', () => {
+        SOUNDS.click();
+        navigate(SCREENS.HUB);
+      });
+    }
+
+    function renderBlitzSelect(app) {
+      app.innerHTML = `
+        <div style="max-width: 900px; margin: 50px auto;">
+          <h1>${t('blitzTitle')}</h1>
+          <p class="body-text text-center" style="margin: 30px 0; color: var(--dim);">
+            ${t('blitzIntro')}
+          </p>
+
+          <div class="difficulty-cards">
+            <div class="difficulty-card" data-difficulty="easy">
+              <h3>${t('easy')}</h3>
+              <p class="body-text" style="color: var(--dim); margin-top: 15px;">
+                ${t('elements1to20')}<br/>
+                ${t('symbolToNameOnly')}
+              </p>
+            </div>
+
+            <div class="difficulty-card" data-difficulty="medium">
+              <h3>${t('medium')}</h3>
+              <p class="body-text" style="color: var(--dim); margin-top: 15px;">
+                ${t('elements1to50')}<br/>
+                ${t('symbolNameAtomic')}
+              </p>
+            </div>
+
+            <div class="difficulty-card" data-difficulty="hard">
+              <h3>${t('hard')}</h3>
+              <p class="body-text" style="color: var(--dim); margin-top: 15px;">
+                ${t('all118Elements')}<br/>
+                ${t('allChallengeTypes')}
+              </p>
+            </div>
+          </div>
+
+          <div class="text-center mt-30">
+            <button id="backBtn" class="btn btn-large">${t('back')}</button>
+          </div>
+        </div>
+      `;
+
+      // Difficulty card handlers
+      document.querySelectorAll('.difficulty-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const difficulty = card.dataset.difficulty;
+          SOUNDS.click();
+          startBlitzGame(difficulty);
+        });
+      });
+
+      document.getElementById('backBtn').addEventListener('click', () => {
+        SOUNDS.click();
+        navigate(SCREENS.HUB);
+      });
+    }
+
+    function startBlitzGame(difficulty) {
+      let elementPool;
+      let challengeTypes;
+
+      if (difficulty === 'easy') {
+        elementPool = ELEMENTS.slice(0, 20); // First 20
+        challengeTypes = ['symbol_to_name'];
+      } else if (difficulty === 'medium') {
+        elementPool = ELEMENTS.slice(0, 50); // First 50
+        challengeTypes = ['symbol_to_name', 'name_to_symbol', 'number_to_name'];
+      } else {
+        elementPool = ELEMENTS; // All 118
+        challengeTypes = ['symbol_to_name', 'name_to_symbol', 'number_to_name', 'clue_to_name'];
+      }
+
+      // Select 10 random elements
+      const shuffled = [...elementPool].sort(() => Math.random() - 0.5);
+      const selectedElements = shuffled.slice(0, 10);
+
+      navigate(SCREENS.BLITZ_GAME, {
+        difficulty,
+        elements: selectedElements,
+        challengeTypes,
+        currentElement: 0,
+        score: 0,
+        lives: 3, // Add 3 lives
+      });
+    }
+
+    function renderBlitzGame(app, params) {
+      const { difficulty, elements, challengeTypes, currentElement, score, lives } = params;
+
+      // Check if game over (no lives left)
+      if (lives <= 0) {
+        navigate(SCREENS.BLITZ_END, { difficulty, score, lives: 0, gameOver: true });
+        return;
+      }
+
+      if (currentElement >= elements.length) {
+        // Round complete
+        navigate(SCREENS.BLITZ_END, { difficulty, score, lives });
+        return;
+      }
+
+      const element = elements[currentElement];
+      const challengeType = challengeTypes[Math.floor(Math.random() * challengeTypes.length)];
+
+      let challenge = '';
+      let correctAnswer = '';
+
+      // Generate challenge based on type
+      const translatedName = getElementName(element);
+      const translatedClue = getElementClue(element);
+
+      switch (challengeType) {
+        case 'symbol_to_name':
+          challenge = element.symbol;
+          correctAnswer = translatedName;
+          break;
+        case 'name_to_symbol':
+          challenge = translatedName;
+          correctAnswer = element.symbol;
+          break;
+        case 'number_to_name':
+          challenge = `${element.number}`;
+          correctAnswer = translatedName;
+          break;
+        case 'clue_to_name':
+          challenge = translatedClue;
+          correctAnswer = translatedName;
+          break;
+      }
+
+      let timeRemaining = 30;
+      let timerInterval = null;
+      let answered = false;
+
+      function renderGame() {
+        app.innerHTML = `
+          <div style="max-width: 800px; margin: 50px auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+              <div style="font-family: 'Press Start 2P', monospace; font-size: 12px; color: var(--green);">
+                ${t('round')}: ${currentElement + 1} / ${elements.length}
+              </div>
+              <div style="font-family: 'Press Start 2P', monospace; font-size: 12px; color: ${lives === 1 ? 'var(--danger)' : 'var(--amber)'};">
+                ❤️ × ${lives}
+              </div>
+              <div class="score-large" style="font-size: clamp(16px, 4vw, 24px);">
+                ${score} ${t('pointsShort')}
+              </div>
+            </div>
+
+            <div class="timer-bar-container">
+              <div class="timer-bar" id="timerBar" style="width: 100%;"></div>
+              <div class="timer-text" id="timerText">${timeRemaining}${t('secondsShort')}</div>
+            </div>
+
+            <div class="challenge-display">
+              <div class="challenge-text">${challenge}</div>
+            </div>
+
+            <div style="text-align: center;">
+              <input
+                type="text"
+                id="answerInput"
+                class="element-input"
+                placeholder="${t('typeAnswer')}"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="score-display mt-20">
+              <div class="body-text" style="color: var(--dim);">
+                ${getChallengeTypeDescription(challengeType)}
+              </div>
+            </div>
+
+            <div class="text-center mt-20">
+              <button id="backBtn" class="btn">${t('back')}</button>
+            </div>
+          </div>
+        `;
+
+        const answerInput = document.getElementById('answerInput');
+        answerInput.focus();
+
+        // Timer
+        startTimer();
+
+        // Input handler
+        answerInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter' && !answered) {
+            checkAnswer(answerInput.value);
+          }
+        });
+
+        // Back button
+        document.getElementById('backBtn').addEventListener('click', () => {
+          stopTimer();
+          SOUNDS.click();
+          navigate(SCREENS.HUB);
+        });
+      }
+
+      function getChallengeTypeDescription(type) {
+        switch (type) {
+          case 'symbol_to_name': return t('descSymbolToName');
+          case 'name_to_symbol': return t('descNameToSymbol');
+          case 'number_to_name': return t('descNumberToName');
+          case 'clue_to_name': return t('descClueToName');
+          default: return '';
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+
+        timerInterval = setInterval(() => {
+          timeRemaining--;
+
+          const timerBar = document.getElementById('timerBar');
+          const timerText = document.getElementById('timerText');
+
+          if (timerBar && timerText) {
+            const percentage = (timeRemaining / 30) * 100;
+            timerBar.style.width = percentage + '%';
+            timerText.textContent = timeRemaining + t('secondsShort');
+
+            if (timeRemaining <= 10) {
+              timerBar.classList.add('critical');
+              if (timeRemaining === 10) SOUNDS.warning();
+            }
+          }
+
+          if (timeRemaining <= 0) {
+            handleTimeout();
+          }
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function checkAnswer(userAnswer) {
+        if (answered) return;
+
+        answered = true;
+        stopTimer();
+
+        const normalized = userAnswer.trim().toLowerCase();
+        const correct = correctAnswer.toLowerCase();
+
+        if (normalized === correct) {
+          // Correct!
+          SOUNDS.correct();
+          const points = timeRemaining * 10;
+          showToast(`${t('correct')} +${points} ${t('pointsShort')}`);
+
+          setTimeout(() => {
+            navigate(SCREENS.BLITZ_GAME, {
+              difficulty,
+              elements,
+              challengeTypes,
+              currentElement: currentElement + 1,
+              score: score + points,
+              lives, // Keep same lives
+            });
+          }, 1500);
+        } else {
+          // Wrong - lose a life
+          const newLives = lives - 1;
+          SOUNDS.wrong();
+          showToast(`${t('wrong')} ${t('correctWas')} ${correctAnswer} | ${t('livesRemaining')}: ${newLives}`);
+
+          setTimeout(() => {
+            navigate(SCREENS.BLITZ_GAME, {
+              difficulty,
+              elements,
+              challengeTypes,
+              currentElement: currentElement + 1,
+              score,
+              lives: newLives,
+            });
+          }, 2000);
+        }
+      }
+
+      function handleTimeout() {
+        if (answered) return;
+
+        answered = true;
+        SOUNDS.wrong();
+        const newLives = lives - 1;
+        showToast(`${t('timeout')} ${t('correctWas')} ${correctAnswer} | ${t('livesRemaining')}: ${newLives}`);
+
+        setTimeout(() => {
+          navigate(SCREENS.BLITZ_GAME, {
+            difficulty,
+            elements,
+            challengeTypes,
+            currentElement: currentElement + 1,
+            score,
+            lives: newLives,
+          });
+        }, 2000);
+      }
+
+      renderGame();
+    }
+
+    function renderBlitzEnd(app, params) {
+      const { difficulty, score, lives, gameOver } = params;
+
+      if (score > 0) {
+        saveScore(STORAGE_KEYS.BLITZ_SCORES, score);
+      }
+
+      const title = gameOver ? t('gameOver') : t('roundComplete');
+
+      app.innerHTML = `
+        <div style="max-width: 600px; margin: 100px auto; text-align: center;">
+          <h1>${title}</h1>
+
+          <div class="score-display mt-30 mb-30">
+            <div style="font-family: 'Press Start 2P', monospace; font-size: 12px; color: var(--dim); margin-bottom: 15px;">
+              ${t('difficulty')}: ${difficulty.toUpperCase()}
+            </div>
+            ${lives !== undefined ? `
+              <div style="font-family: 'Press Start 2P', monospace; font-size: 12px; margin-bottom: 15px; color: ${lives > 0 ? 'var(--green)' : 'var(--danger)'};">
+                ${t('livesRemaining')}: ${lives}
+              </div>
+            ` : ''}
+            <div class="score-large">
+              ${score} ${t('pointsShort')}
+            </div>
+          </div>
+
+          <div class="flex-center">
+            <button id="playAgainBtn" class="btn btn-large btn-green">${t('playAgain')}</button>
+            <button id="backBtn" class="btn btn-large">${t('back')}</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('playAgainBtn').addEventListener('click', () => {
+        SOUNDS.click();
+        startBlitzGame(difficulty);
+      });
+
+      document.getElementById('backBtn').addEventListener('click', () => {
+        SOUNDS.click();
+        navigate(SCREENS.HUB);
+      });
+    }
+
+    // ===== APP INITIALIZATION =====
+    window.addEventListener('DOMContentLoaded', () => {
+      console.log('ChemQuest initializing...');
+
+      // Check if user already has a name
+      const username = getUsername();
+      if (username) {
+        navigate(SCREENS.HUB);
+      } else {
+        navigate(SCREENS.NAME_ENTRY);
+      }
+    });
+
+    console.log('ChemQuest core systems initialized');
+  </script>
+</body>
+</html>
